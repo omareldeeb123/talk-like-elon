@@ -3,7 +3,7 @@
 #
 # **AI Platforms course project, Alexandria University (Fall 2026).**
 #
-# This notebook contains all training work. It was executed end-to-end on a free **Kaggle T4 GPU**,
+# This notebook contains all training work. It was executed end-to-end on a free **Google Colab T4 GPU**,
 # and the saved outputs below are the evidence of that run. Graders do not need to run it again.
 #
 # Pipeline in this notebook:
@@ -42,12 +42,13 @@ F16_SUBSET = 40          # control run of the unquantized GGUF
 SPEED_SUBSET = 10        # batch-1 timing prompts
 
 IN_KAGGLE = os.path.exists("/kaggle")
-OUT = pathlib.Path("/kaggle/working/outputs" if IN_KAGGLE else "outputs")
+IN_COLAB = "google.colab" in sys.modules
+OUT = pathlib.Path("/kaggle/working/outputs" if IN_KAGGLE else "/content/outputs" if IN_COLAB else "outputs")
 WORK = pathlib.Path("/tmp/work")              # large intermediates (not kept)
 OUT.mkdir(parents=True, exist_ok=True); WORK.mkdir(parents=True, exist_ok=True)
 random.seed(SEED)
 print("start (UTC):", datetime.datetime.utcnow().isoformat(timespec="seconds"))
-print("python", sys.version.split()[0], "| kaggle:", IN_KAGGLE)
+print("python", sys.version.split()[0], "| colab:", IN_COLAB, "| kaggle:", IN_KAGGLE)
 
 # %% [markdown]
 # ## 1. Install packages
@@ -112,8 +113,13 @@ print(json.dumps(ENV, indent=1))
 
 # %%
 import urllib.request
+DATA_URL = "https://raw.githubusercontent.com/omareldeeb123/talk-like-elon/main/data/elon_qa.json"
 CANDIDATES = ["data/elon_qa.json", "../data/elon_qa.json", *map(str, pathlib.Path("/kaggle/input").glob("**/elon_qa.json"))]
 DATA_PATH = next((p for p in CANDIDATES if os.path.exists(p)), None)
+if DATA_PATH is None:                      # Colab: take the dataset from our public GitHub repository
+    DATA_PATH = str(WORK / "elon_qa.json")
+    urllib.request.urlretrieve(DATA_URL, DATA_PATH)
+print("sha256:", hashlib.sha256(open(DATA_PATH, "rb").read()).hexdigest())
 print("dataset:", DATA_PATH)
 pairs = json.load(open(DATA_PATH))
 train_pairs = [p for p in pairs if p["split"] == "train"]
@@ -647,3 +653,31 @@ json.dump(PER_ITEM_OUT, open(OUT / "eval_per_question.json", "w"), indent=1, ens
 shutil.rmtree(WORK / "trainer", ignore_errors=True)
 print("outputs:", sorted(f.name for f in OUT.iterdir()))
 print(f"total notebook runtime: {(time.time()-RUN_START)/60:.1f} min")
+
+# %% [markdown]
+# ## 14. Publish the Q4_K_M GGUF to our public Hugging Face repository
+# The token is read from a Colab secret (`HF_TOKEN`); it is never written into this notebook.
+# Evaluation outputs and a copy of this executed notebook are uploaded to `training_run/` in the same repository.
+
+# %%
+HF_REPO_ID = "omareldeeb123/Qwen2.5-3B-Talk-Like-Elon-GGUF"
+from huggingface_hub import HfApi
+if IN_COLAB:
+    from google.colab import userdata, _message
+    HF_TOKEN = userdata.get("HF_TOKEN")
+    ipynb = _message.blocking_request("get_ipynb", timeout_sec=300)["ipynb"]
+    json.dump(ipynb, open(OUT / "notebook_executed.ipynb", "w"), ensure_ascii=False)
+else:
+    HF_TOKEN = os.environ.get("HF_TOKEN")
+api = HfApi(token=HF_TOKEN)
+api.create_repo(HF_REPO_ID, repo_type="model", private=False, exist_ok=True)
+t0 = time.time()
+api.upload_file(path_or_fileobj=str(OUT / GGUF_Q4), path_in_repo=GGUF_Q4, repo_id=HF_REPO_ID,
+                commit_message="Add Q4_K_M GGUF of our LoRA fine-tune")
+api.upload_folder(folder_path=str(OUT), path_in_repo="training_run", repo_id=HF_REPO_ID,
+                  ignore_patterns=["*.gguf"], commit_message="Add training/evaluation outputs")
+print(f"uploaded in {time.time()-t0:.0f}s")
+remote = {f.path: f.size for f in api.list_repo_tree(HF_REPO_ID, recursive=True, expand=True) if hasattr(f, "size")}
+print("remote", GGUF_Q4, remote.get(GGUF_Q4), "bytes | local", (OUT / GGUF_Q4).stat().st_size, "bytes")
+assert remote.get(GGUF_Q4) == (OUT / GGUF_Q4).stat().st_size
+print(f"https://huggingface.co/{HF_REPO_ID}")
