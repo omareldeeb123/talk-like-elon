@@ -1,0 +1,6 @@
+# Extra tools for tests and scripts (not needed to run the service)
+-r requirements.txt
+pytest
+httpx
+requests
+beautifulsoup4

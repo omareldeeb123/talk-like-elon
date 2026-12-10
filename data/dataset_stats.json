@@ -1,0 +1,446 @@
+{
+ "source": "https://elon-musk-interviews.com",
+ "api": "https://public-api.wordpress.com/wp/v2/sites/elonmuskinterviews.wordpress.com",
+ "english_posts": 57,
+ "interview_groups": 26,
+ "raw_pairs_before_dedup": 1701,
+ "final_pairs": 1208,
+ "split_counts": {
+  "eval": 176,
+  "train": 1032
+ },
+ "eval_interviews": [
+  "1-on-1-with-sandy-munro-english",
+  "axel-springer-award-2020",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english",
+  "ron-baron-2022",
+  "tesla-ai-day-2021",
+  "tesla-asm-battery-day-2020",
+  "wgs2023-english"
+ ],
+ "train_interviews": [
+  "advertising-and-the-future",
+  "codecon-2021",
+  "elon-musk-on-how-to-build-the-future-interview-with-sam-altman-english",
+  "giga-berlin-delivery-day",
+  "interview-with-elon-musk-on-chinese-television-2015-english",
+  "jre-1169-2018",
+  "jre-1470-2020",
+  "khan-academy-2013",
+  "lex-fridman-252-2021",
+  "lex-fridmans-artificial-intelligence-podcast-i-2",
+  "lex-fridmans-artificial-intelligence-podcast-ii",
+  "neuralink-demo-2020",
+  "real-time-bill-maher-en",
+  "ted-2022-giga-texas",
+  "ted-talk-2017-english",
+  "third-row-tesla-2021",
+  "times-2021-person-of-the-year",
+  "wall-street-journal-interview-2021-english",
+  "world-internet-conference-china-2021-english"
+ ],
+ "excluded": {
+  "short_non_question_remark": 190,
+  "answer_too_short": 719,
+  "question_too_short": 92,
+  "context_dependent_followup": 66,
+  "question_from_non_interviewer": 278,
+  "question_is_backchannel": 12,
+  "duplicate_exact": 490,
+  "duplicate_near": 3
+ },
+ "cross_split_exact_duplicates": [],
+ "answers_truncated": 45,
+ "questions_trimmed": 1,
+ "answer_words": {
+  "mean": 77.9,
+  "max": 299,
+  "min": 8
+ },
+ "question_words": {
+  "mean": 38.1,
+  "max": 274,
+  "min": 3
+ },
+ "pairs_per_interview": {
+  "jre-1169-2018": 244,
+  "jre-1470-2020": 156,
+  "lex-fridman-252-2021": 134,
+  "codecon-2021": 73,
+  "ted-2022-giga-texas": 70,
+  "axel-springer-award-2020": 59,
+  "khan-academy-2013": 51,
+  "ted-talk-2017-english": 49,
+  "third-row-tesla-2021": 48,
+  "interview-with-elon-musk-on-chinese-television-2015-english": 36,
+  "ron-baron-2022": 35,
+  "1-on-1-with-sandy-munro-english": 32,
+  "lex-fridmans-artificial-intelligence-podcast-i-2": 29,
+  "lex-fridmans-artificial-intelligence-podcast-ii": 29,
+  "advertising-and-the-future": 28,
+  "real-time-bill-maher-en": 27,
+  "wall-street-journal-interview-2021-english": 26,
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english": 21,
+  "elon-musk-on-how-to-build-the-future-interview-with-sam-altman-english": 16,
+  "wgs2023-english": 13,
+  "tesla-asm-battery-day-2020": 11,
+  "neuralink-demo-2020": 8,
+  "tesla-ai-day-2021": 5,
+  "times-2021-person-of-the-year": 4,
+  "world-internet-conference-china-2021-english": 3,
+  "giga-berlin-delivery-day": 1
+ },
+ "per_post": {
+  "172": {
+   "title": "Axel Springer Award 2020",
+   "turns": 93,
+   "raw_pairs": 30,
+   "elon_turns": 47
+  },
+  "189": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (I)",
+   "turns": 102,
+   "raw_pairs": 29,
+   "elon_turns": 51
+  },
+  "196": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (II)",
+   "turns": 82,
+   "raw_pairs": 29,
+   "elon_turns": 41
+  },
+  "221": {
+   "title": "TED Talk 2017",
+   "turns": 143,
+   "raw_pairs": 49,
+   "elon_turns": 71
+  },
+  "242": {
+   "title": "The Joe Rogan Experience #1169 – Elon Musk (I)",
+   "turns": 116,
+   "raw_pairs": 30,
+   "elon_turns": 58
+  },
+  "280": {
+   "title": "The Joe Rogan Experience #1169 – Elon Musk (II)",
+   "turns": 136,
+   "raw_pairs": 26,
+   "elon_turns": 65
+  },
+  "310": {
+   "title": "The Joe Rogan Experience #1169 – Elon Musk (III)",
+   "turns": 331,
+   "raw_pairs": 47,
+   "elon_turns": 163
+  },
+  "342": {
+   "title": "The Joe Rogan Experience #1169 – Elon Musk (IV)",
+   "turns": 228,
+   "raw_pairs": 41,
+   "elon_turns": 110
+  },
+  "371": {
+   "title": "1-on-1 with Sandy Munro",
+   "turns": 92,
+   "raw_pairs": 32,
+   "elon_turns": 46
+  },
+  "393": {
+   "title": "The Joe Rogan Experience #1169 – Elon Musk (V)",
+   "turns": 475,
+   "raw_pairs": 97,
+   "elon_turns": 233
+  },
+  "430": {
+   "title": "The Joe Rogan Experience #1470 – Elon Musk (I)",
+   "turns": 186,
+   "raw_pairs": 42,
+   "elon_turns": 93
+  },
+  "458": {
+   "title": "Axel Springer Award 2020 – Pioneers Talk",
+   "turns": 111,
+   "raw_pairs": 29,
+   "elon_turns": 50
+  },
+  "517": {
+   "title": "Elon Musk on how to build the future – Interview with Sam Altman",
+   "turns": 58,
+   "raw_pairs": 16,
+   "elon_turns": 29
+  },
+  "603": {
+   "title": "Interview with Elon Musk on Chinese television (2015)",
+   "turns": 99,
+   "raw_pairs": 36,
+   "elon_turns": 50
+  },
+  "671": {
+   "title": "The Joe Rogan Experience #1470 – Elon Musk (II)",
+   "turns": 180,
+   "raw_pairs": 46,
+   "elon_turns": 90
+  },
+  "705": {
+   "title": "Everyday Astronaut – A conversation with Elon Musk about Starship",
+   "turns": 68,
+   "raw_pairs": 21,
+   "elon_turns": 34
+  },
+  "743": {
+   "title": "Starship Presentation 2019",
+   "turns": 3,
+   "raw_pairs": 0,
+   "elon_turns": 2
+  },
+  "833": {
+   "title": "The Joe Rogan Experience #1470 – Elon Musk (III)",
+   "turns": 131,
+   "raw_pairs": 34,
+   "elon_turns": 65
+  },
+  "856": {
+   "title": "The Joe Rogan Experience #1470 – Elon Musk (IV)",
+   "turns": 158,
+   "raw_pairs": 33,
+   "elon_turns": 77
+  },
+  "877": {
+   "title": "2020 Annual Shareholder Meeting and Battery Day (I) – Shareholder Presentation",
+   "turns": 1,
+   "raw_pairs": 0,
+   "elon_turns": 1
+  },
+  "947": {
+   "title": "2020 Annual Shareholder Meeting and Battery Day (II) – Battery Day Presentation (1/2)",
+   "turns": 66,
+   "raw_pairs": 0,
+   "elon_turns": 33
+  },
+  "1080": {
+   "title": "The Joe Rogan Experience #1470 – Elon Musk",
+   "turns": 655,
+   "raw_pairs": 156,
+   "elon_turns": 325
+  },
+  "1090": {
+   "title": "2020 Annual Shareholder Meeting and Battery Day (III) – Battery Day Presentation (2/2)",
+   "turns": 56,
+   "raw_pairs": 0,
+   "elon_turns": 28
+  },
+  "1189": {
+   "title": "2020 Annual Shareholder Meeting and Battery Day (IV) – Questions and Answers",
+   "turns": 99,
+   "raw_pairs": 11,
+   "elon_turns": 38
+  },
+  "1264": {
+   "title": "The Joe Rogan Experience #1169 – Elon Musk",
+   "turns": 1288,
+   "raw_pairs": 241,
+   "elon_turns": 630
+  },
+  "1281": {
+   "title": "Khan Academy's \"Entrepreneurship\" – Interview with Elon Musk, Part 1 (2013)",
+   "turns": 108,
+   "raw_pairs": 30,
+   "elon_turns": 54
+  },
+  "1310": {
+   "title": "2020 Annual Shareholder Meeting and Battery Day",
+   "turns": 221,
+   "raw_pairs": 11,
+   "elon_turns": 99
+  },
+  "1357": {
+   "title": "Khan Academy's \"Entrepreneurship\" – Interview with Elon Musk, Part 2 (2013)",
+   "turns": 83,
+   "raw_pairs": 21,
+   "elon_turns": 38
+  },
+  "1377": {
+   "title": "Khan Academy's Interview with Elon Musk in 2013",
+   "turns": 191,
+   "raw_pairs": 51,
+   "elon_turns": 92
+  },
+  "1408": {
+   "title": "Neuralink Demo Event 2020 (I) – The Presentation",
+   "turns": 1,
+   "raw_pairs": 0,
+   "elon_turns": 1
+  },
+  "1474": {
+   "title": "Neuralink Demo Event 2020 (II) – Questions and Answers",
+   "turns": 142,
+   "raw_pairs": 8,
+   "elon_turns": 39
+  },
+  "1551": {
+   "title": "Third Row Tesla Podcast – Elon Musk's Story (Part I)",
+   "turns": 74,
+   "raw_pairs": 18,
+   "elon_turns": 33
+  },
+  "1590": {
+   "title": "Model S Plaid Delivery Event",
+   "turns": 4,
+   "raw_pairs": 0,
+   "elon_turns": 2
+  },
+  "1673": {
+   "title": "Third Row Tesla Podcast – Elon Musk's Story (Part II)",
+   "turns": 98,
+   "raw_pairs": 22,
+   "elon_turns": 42
+  },
+  "1742": {
+   "title": "Third Row Tesla Podcast – Elon Musk's Story (Part III)",
+   "turns": 144,
+   "raw_pairs": 8,
+   "elon_turns": 48
+  },
+  "1770": {
+   "title": "Tesla AI Day – The Presentation (I)",
+   "turns": 3,
+   "raw_pairs": 0,
+   "elon_turns": 1
+  },
+  "1911": {
+   "title": "World Internet Conference China 2021",
+   "turns": 7,
+   "raw_pairs": 3,
+   "elon_turns": 4
+  },
+  "1930": {
+   "title": "Tesla AI Day – The Presentation (II)",
+   "turns": 4,
+   "raw_pairs": 0,
+   "elon_turns": 0
+  },
+  "2068": {
+   "title": "CodeCon 2021",
+   "turns": 276,
+   "raw_pairs": 73,
+   "elon_turns": 132
+  },
+  "2097": {
+   "title": "CodeCon 2021 – II",
+   "turns": 144,
+   "raw_pairs": 38,
+   "elon_turns": 66
+  },
+  "2135": {
+   "title": "Tesla AI Day – The Tesla Bot and Q&A",
+   "turns": 39,
+   "raw_pairs": 5,
+   "elon_turns": 14
+  },
+  "2175": {
+   "title": "Wall Street Journal Interview 2021",
+   "turns": 81,
+   "raw_pairs": 26,
+   "elon_turns": 40
+  },
+  "2203": {
+   "title": "TIME's 2021 Person of the Year Elon Musk in Conversation With Edward Felsenthal",
+   "turns": 14,
+   "raw_pairs": 4,
+   "elon_turns": 7
+  },
+  "2226": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (III) – Part 1",
+   "turns": 76,
+   "raw_pairs": 24,
+   "elon_turns": 38
+  },
+  "2253": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (III) – Part 2",
+   "turns": 74,
+   "raw_pairs": 23,
+   "elon_turns": 37
+  },
+  "2288": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (III) – Part 3",
+   "turns": 68,
+   "raw_pairs": 25,
+   "elon_turns": 34
+  },
+  "2317": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (III) – Part 4",
+   "turns": 72,
+   "raw_pairs": 25,
+   "elon_turns": 36
+  },
+  "2356": {
+   "title": "Gigafactory Berlin-Brandenburg Delivery Day",
+   "turns": 9,
+   "raw_pairs": 1,
+   "elon_turns": 5
+  },
+  "2374": {
+   "title": "Lex Fridman's Artificial Intelligence Podcast (III) – Part 5",
+   "turns": 136,
+   "raw_pairs": 37,
+   "elon_turns": 67
+  },
+  "2447": {
+   "title": "TED Interview 2022 at the Tesla Gigafactory Texas – Part 1",
+   "turns": 113,
+   "raw_pairs": 35,
+   "elon_turns": 56
+  },
+  "2498": {
+   "title": "TED Interview 2022 at the Tesla Gigafactory Texas – Part 2",
+   "turns": 94,
+   "raw_pairs": 35,
+   "elon_turns": 47
+  },
+  "2563": {
+   "title": "Elon Q&A: Advertising & the Future",
+   "turns": 78,
+   "raw_pairs": 28,
+   "elon_turns": 33
+  },
+  "2631": {
+   "title": "Ron Baron interviews Elon Musk – I",
+   "turns": 42,
+   "raw_pairs": 17,
+   "elon_turns": 21
+  },
+  "2657": {
+   "title": "Ron Baron interviews Elon Musk – II",
+   "turns": 55,
+   "raw_pairs": 18,
+   "elon_turns": 26
+  },
+  "2771": {
+   "title": "World Government Summit 2023",
+   "turns": 36,
+   "raw_pairs": 13,
+   "elon_turns": 18
+  },
+  "2839": {
+   "title": "Tesla 2023 Investor Day – Master Plan 3",
+   "turns": 44,
+   "raw_pairs": 0,
+   "elon_turns": 22
+  },
+  "2897": {
+   "title": "Elon Musk on Real Time with Bill Maher",
+   "turns": 83,
+   "raw_pairs": 27,
+   "elon_turns": 41
+  }
+ },
+ "seed": 3407,
+ "filters": {
+  "MIN_ANSWER_WORDS": 8,
+  "MAX_ANSWER_WORDS": 300,
+  "MIN_QUESTION_WORDS": 3,
+  "MAX_QUESTION_CHARS": 1500,
+  "BACKCHANNEL_MAX_WORDS": 5,
+  "near_dup_jaccard_6gram": 0.6
+ }
+}

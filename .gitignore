@@ -1,0 +1,22 @@
+# never commit model weights or local environments
+*.gguf
+*.safetensors
+*.bin
+*.pt
+outputs/
+kaggle_outputs/
+models/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# raw scraped HTML cache (rebuild with scripts/build_dataset.py)
+data/raw/
+# credentials
+.env
+kaggle.json
+*.token
+.DS_Store
+project_elon_llm.pdf
