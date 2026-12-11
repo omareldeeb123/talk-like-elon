@@ -3,8 +3,10 @@
 #
 # **AI Platforms course project, Alexandria University (Fall 2026).**
 #
-# This notebook contains all training work. It was executed end-to-end on a free **Google Colab T4 GPU**,
-# and the saved outputs below are the evidence of that run. Graders do not need to run it again.
+# This notebook contains all training work. It was executed on a free **Google Colab T4 GPU**, and the saved outputs
+# below are the evidence of that run. Graders do not need to run it again. The free GPU quota ran out during the last
+# evaluation step (pairwise judge comparisons, section 13); that step was completed from this run's saved artifacts in
+# `eval/eval_completion.ipynb` (see the note after section 13).
 #
 # Pipeline in this notebook:
 # 1. load our dataset `data/elon_qa.json` (built by `scripts/build_dataset.py` from elon-musk-interviews.com)
@@ -573,6 +575,12 @@ print(f"\njudge time {time.time()-t0:.0f}s")
 print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "per_item"} for k, v in PAIR.items()}, indent=1))
 del judge; gc.collect(); torch.cuda.empty_cache()
 
+# %%
+# The transformers + bitsandbytes judge above needed ~20 s per batch of 4 on this T4, about 3.5 h in total, so it was stopped.
+# Same judge model, prompts and scoring, run on llama.cpp instead; code and reasons in eval/judge_llamacpp.py
+!wget -q -O /tmp/judge_llamacpp.py https://raw.githubusercontent.com/omareldeeb123/talk-like-elon/e3b04fb57fd4127acd17fef0802644432a6d5e86/eval/judge_llamacpp.py
+%run -i /tmp/judge_llamacpp.py
+
 # %% [markdown]
 # ## 13. Results against the pre-registered decision rules
 
@@ -653,6 +661,19 @@ json.dump(PER_ITEM_OUT, open(OUT / "eval_per_question.json", "w"), indent=1, ens
 shutil.rmtree(WORK / "trainer", ignore_errors=True)
 print("outputs:", sorted(f.name for f in OUT.iterdir()))
 print(f"total notebook runtime: {(time.time()-RUN_START)/60:.1f} min")
+
+# %% [markdown]
+# ### Note: how this run ended and where the evaluation was completed
+# * The llama.cpp judge (cell above section 13) finished the per-system scores for base, fine-tuned, Q4_K_M and the
+#   real answers, then its server stopped during the pairwise comparisons (`ConnectionError`), and the free Colab GPU
+#   quota ran out right after. Section 13 above therefore printed the per-system results and decision values, and the
+#   results cell failed on the missing pairwise entry (`KeyError`).
+# * Section 14 (Hugging Face upload) had already run earlier in this session, out of order, to secure the
+#   Q4_K_M GGUF, the LoRA adapter, every generated answer and the loss history in `training_run/` of our Hugging Face
+#   repository; its printed output is not kept in this copy of the notebook.
+# * `eval/eval_completion.ipynb` downloads those artifacts, re-scores the same answers with the same judge (it must
+#   reproduce the means printed above), runs the pairwise comparisons and the decision rules, and adds a post-hoc
+#   evaluation with the API's decoding (`repeat_penalty 1.1`). Nothing is trained again.
 
 # %% [markdown]
 # ## 14. Publish the Q4_K_M GGUF to our public Hugging Face repository

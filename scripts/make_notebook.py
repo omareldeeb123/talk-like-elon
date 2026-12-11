@@ -1,4 +1,8 @@
-"""Convert scripts/notebook_src.py ("# %%" cell markers) into an unexecuted notebook.ipynb."""
+"""Convert a "# %%" cell-marker source file into an unexecuted notebook.
+
+Usage: python scripts/make_notebook.py [SRC] [OUT]
+(default: scripts/notebook_src.py -> notebook.ipynb)
+"""
 import re
 import sys
 from pathlib import Path
@@ -6,8 +10,8 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-src = (ROOT / "scripts" / "notebook_src.py").read_text()
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "notebook.ipynb"
+src = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "scripts" / "notebook_src.py").read_text()
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "notebook.ipynb"
 
 cells = []
 for block in re.split(r"^# %%", src, flags=re.M)[1:]:

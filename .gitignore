@@ -20,3 +20,5 @@ kaggle.json
 *.token
 .DS_Store
 project_elon_llm.pdf
+# local copies of run outputs downloaded from Hugging Face / Colab
+runs/
