@@ -1,0 +1,149 @@
+{
+ "base_url": "https://literate-waffle-q79qrpxp4g9v34457-8000.app.github.dev",
+ "results": [
+  {
+   "check": "GET /health 200 with exactly 4 fields",
+   "ok": true,
+   "info": {
+    "status": "ok",
+    "model": "omareldeeb123/Qwen2.5-3B-Talk-Like-Elon-GGUF",
+    "base_model": "unsloth/Qwen2.5-3B-Instruct",
+    "quantization": "Q4_K_M"
+   }
+  },
+  {
+   "check": "GET /docs 200 (Swagger UI)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "check": "POST /chat with defaults -> 200, keys answer+latency_ms",
+   "ok": true,
+   "info": {
+    "latency_ms": 7661,
+    "client_roundtrip_ms": 7894,
+    "answer": "Well, I think Mars is going to be the future of humanity. It's a matter of when, not if. And we're actually pretty well prepared for it. We have some serious pr"
+   }
+  },
+  {
+   "check": "answer is non-empty text",
+   "ok": true,
+   "info": null
+  },
+  {
+   "check": "temperature 0.0 is greedy (two calls identical)",
+   "ok": true,
+   "info": "I started SpaceX because I wanted to help create a self-sustaining city on Mars. And the only way to do that is with adv"
+  },
+  {
+   "check": "same seed + temperature 1.0 -> same answer",
+   "ok": true,
+   "info": "I think a big risk is that we're not exploring enough. So far, the area of exploration has been very limited for us. And"
+  },
+  {
+   "check": "different seed changes the sample (informative)",
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "valid boundary {\"question\": \"Hi\", \"max_new_tokens\": 1} -> 200",
+   "ok": true,
+   "info": null
+  },
+  {
+   "check": "valid boundary {\"question\": \"Hi\", \"max_new_tokens\": 512, \"temperature\": 0.0 -> 200",
+   "ok": true,
+   "info": null
+  },
+  {
+   "check": "valid boundary {\"question\": \"Hi\", \"temperature\": 1.5, \"max_new_tokens\": 8} -> 200",
+   "ok": true,
+   "info": null
+  },
+  {
+   "check": "valid boundary {\"question\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -> 200",
+   "ok": true,
+   "info": null
+  },
+  {
+   "check": "max_new_tokens=1 yields a very short answer",
+   "ok": true,
+   "info": "I"
+  },
+  {
+   "check": "invalid {} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"\"} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"   \"} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"x\", \"max_new_tokens\": 0} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"x\", \"max_new_tokens\": 513} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"x\", \"temperature\": 1.6} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"x\", \"temperature\": -0.01} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": \"x\", \"seed\": \"abc\"} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "invalid {\"question\": 5} -> 422",
+   "ok": true,
+   "info": 422
+  },
+  {
+   "check": "latency samples (max_new_tokens=128)",
+   "ok": true,
+   "info": [
+    {
+     "question": "How do you think about risk?",
+     "latency_ms": 5380,
+     "client_roundtrip_ms": 5504,
+     "answer_words": 35
+    },
+    {
+     "question": "What advice would you give to young engineers?",
+     "latency_ms": 5621,
+     "client_roundtrip_ms": 5744,
+     "answer_words": 37
+    },
+    {
+     "question": "Will AI be dangerous?",
+     "latency_ms": 7924,
+     "client_roundtrip_ms": 8175,
+     "answer_words": 69
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

@@ -1,0 +1,82 @@
+{
+ "public_url": "https://literate-waffle-q79qrpxp4g9v34457-8000.app.github.dev",
+ "health": {
+  "status": "ok",
+  "model": "omareldeeb123/Qwen2.5-3B-Talk-Like-Elon-GGUF",
+  "base_model": "unsloth/Qwen2.5-3B-Instruct",
+  "quantization": "Q4_K_M"
+ },
+ "examples": [
+  {
+   "request": {
+    "question": "Why do you think humanity needs to become multiplanetary?",
+    "max_new_tokens": 128,
+    "temperature": 0.0
+   },
+   "response": {
+    "answer": "Well, I think we need to be a multiplanetary species because if you look at the probability of extinction for Earth as a civilization, it's not good. It's very low. But there is some chance that something could happen and wipe out humanity on Earth. And so, if you want to have a future, then you should spread life beyond Earth.",
+    "latency_ms": 7581
+   }
+  },
+  {
+   "request": {
+    "question": "What advice would you give to a young engineer starting a company?",
+    "max_new_tokens": 128,
+    "temperature": 0.7,
+    "seed": 42
+   },
+   "response": {
+    "answer": "Well, you know, I think it's really important to start with an idea that is not too crazy. Start out small and iterate incrementally from there. And like I said, if you can get the first 10 people on board who believe in your concept before you have a working product, then you should be fine.",
+    "latency_ms": 7527
+   }
+  }
+ ],
+ "latency_table": [
+  {
+   "setting": "max_new_tokens=64, temperature=0.0",
+   "n": 5,
+   "median_ms": 4536,
+   "min_ms": 3792,
+   "max_ms": 7393,
+   "mean_words": 24,
+   "client_median_ms": 5006
+  },
+  {
+   "setting": "max_new_tokens=128, temperature=0.0",
+   "n": 5,
+   "median_ms": 4436,
+   "min_ms": 3830,
+   "max_ms": 11816,
+   "mean_words": 34.4,
+   "client_median_ms": 5093
+  },
+  {
+   "setting": "max_new_tokens=256, temperature=0.0",
+   "n": 5,
+   "median_ms": 4453,
+   "min_ms": 3772,
+   "max_ms": 11822,
+   "mean_words": 34.4,
+   "client_median_ms": 5222
+  },
+  {
+   "setting": "max_new_tokens=256, temperature=0.7, seed=1",
+   "n": 5,
+   "median_ms": 5015,
+   "min_ms": 3584,
+   "max_ms": 8797,
+   "mean_words": 24.2,
+   "client_median_ms": 5614
+  }
+ ],
+ "latency_questions": [
+  "When will your first trip to orbit take place?",
+  "Can I ask you a technical question? How many lines of code is in that thing? A bazillion? A trillion?",
+  "Right, and you're definitely not a sunk cost fallacist; you're like Mister, \"This is clearly the new path forward, let's hop on it.\"",
+  "Elon, you talked about in Berlin that you were going to [inaudible] manufacturing [inaudible].",
+  "Every time I see that clip, it kills me. Every single time. I look it a lot. So thank you very much for coming here. I know it's not convenient, it's not around the corner. I'm really appreciative."
+ ],
+ "machine": "GitHub Codespaces standardLinux32gb: 4 vCPU AMD EPYC 7763, 16 GB RAM, no GPU",
+ "setup_note": "fresh Codespace created from main on 2026-12-12 with gh codespace create; container start 00:01:05 UTC, postCreateCommand (pip install -r requirements.txt, llama-cpp-python compiled from source, GGUF download from Hugging Face) ran 00:02:18-00:08:00 UTC and succeeded; uvicorn app.main:app --host 0.0.0.0 --port 8000 loaded the model in 3.0 s; port 8000 set to public with gh codespace ports visibility 8000:public",
+ "note": "All requests were sent from outside the Codespace (a laptop) to the public URL. latency_ms is measured by the server around generation; the client round trip adds the forwarding proxy. With repeat_penalty 1.1 most answers end well before the token limit, so raising max_new_tokens from 128 to 256 barely changes latency. The black-box contract test scripts/smoke_test_api.py passed 23/23 checks against the same public URL (smoke_test.json)."
+}

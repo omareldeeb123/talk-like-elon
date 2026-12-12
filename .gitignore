@@ -22,3 +22,5 @@ kaggle.json
 project_elon_llm.pdf
 # local copies of run outputs downloaded from Hugging Face / Colab
 runs/
+# local editor / agent settings
+.claude/
