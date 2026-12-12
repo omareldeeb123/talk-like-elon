@@ -79,6 +79,15 @@ from huggingface_hub import HfApi
 api = HfApi(token=HF_TOKEN)
 print("Hugging Face user:", api.whoami()["name"])
 
+# This notebook needs a GPU runtime (Runtime -> Change runtime type -> T4 GPU). Stop now with a clear message
+# instead of failing later inside the llama.cpp setup.
+_smi = subprocess.run("nvidia-smi -L", shell=True, text=True, capture_output=True)
+print(_smi.stdout.strip() or _smi.stderr.strip())
+if _smi.returncode != 0 or "GPU" not in _smi.stdout:
+    raise SystemExit("NO GPU in this Colab session. Runtime -> Change runtime type -> T4 GPU -> Save, then "
+                     "Runtime -> Run all again. If Colab says it cannot connect to a GPU, this account's free "
+                     "GPU quota is used up: try again later or with another account.")
+
 # %% [markdown]
 # ## 1. Packages, llama.cpp and environment record
 # llama.cpp: the official prebuilt Linux CUDA binaries (compiling took ~1 h 50 min on the 2-CPU Colab machine in
@@ -108,7 +117,13 @@ try:
     LLAMA_BUILD = f"official release {LLAMA_RELEASE}, ubuntu-cuda-12.8-x64"
 except Exception as e:
     print("prebuilt binaries not usable:", e, "-> building llama-server from source (slow)")
-    sh(f"cd {LLAMA_SRC} && cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DLLAMA_CURL=OFF "
+    for _so in glob.glob(f"{REL}/**/libggml-cuda.so", recursive=True):   # diagnostics: missing shared libraries
+        sh(f"ldd {_so} | grep -i 'not found' || echo 'ldd: no missing libraries'", check=False)
+    _nvcc = shutil.which("nvcc") or next((c for c in sorted(glob.glob("/usr/local/cuda*/bin/nvcc"), reverse=True)), None)
+    assert _nvcc, "no CUDA compiler (nvcc) on this machine: is this a GPU runtime?"
+    os.environ["PATH"] = str(pathlib.Path(_nvcc).parent) + ":" + os.environ["PATH"]
+    os.environ["CUDACXX"] = _nvcc
+    sh(f"cd {LLAMA_SRC} && cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_COMPILER={_nvcc} -DCMAKE_CUDA_ARCHITECTURES=75 -DLLAMA_CURL=OFF "
        f"-DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build build -j 4 --target llama-server 2>&1 | tail -n 3")
     BIN = LLAMA_SRC / "build" / "bin"
     LLAMA_BUILD = f"built from source at commit {LLAMA_COMMIT}"
