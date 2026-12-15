@@ -41,6 +41,26 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' \
 1. Put the public Codespaces URL of port 8000 in [`ui/config.js`](ui/config.js) (`window.API_URL`).
 2. `python -m http.server 5500 --directory ui` and open <http://localhost:5500>.
 
+## Results
+
+176 held-out questions from 7 interviews never seen in training; full details in [`report.pdf`](report.pdf).
+
+| System | Judge quality (1–5) | Judge style (1–5) | Repetitive answers |
+|---|---|---|---|
+| Base, greedy (pre-registered) | 3.99 | 3.07 | 0 |
+| Fine-tuned 16-bit, greedy | 2.14 | 1.77 | 112 |
+| Fine-tuned Q4_K_M, greedy | 2.11 | 1.79 | 106 |
+| Base, `repeat_penalty` 1.1 (post-hoc) | 4.02 | 3.10 | 0 |
+| Fine-tuned F16, `repeat_penalty` 1.1 | 3.40 | 2.65 | 1 |
+| Fine-tuned Q4_K_M, `repeat_penalty` 1.1 (as deployed) | 3.38 | 2.65 | 2 |
+
+- The fine-tune did **not** beat the base model under the pre-registered rules: with greedy decoding most
+  answers loop. With the API's repetition penalty the loops disappear and the answers get closer to the real
+  ones by style features (short, spoken, no assistant phrases), but the judge still prefers the base model.
+- Q4_K_M keeps quality and style (differences within ±0.03, 95 % CI includes 0) at 1.80 GiB instead of
+  5.75 GiB (−69 %), and decodes 2× faster on a T4 and 3.2× faster on CPU than F16.
+- Served from Codespaces (4 vCPU): about 4.5 s per answer.
+
 ## Repository layout
 
 ```
@@ -54,7 +74,7 @@ app/main.py, config.py    FastAPI service (GET /health, POST /chat)
 ui/                       web interface (HTML/JS), API URL in ui/config.js
 .devcontainer/            Codespaces setup
 scripts/                  dataset builder, notebook sources, API smoke test, Codespaces measurements, report builder
-results/                  Codespaces measurements, UI screenshots, team
+results/                  evaluation outputs, Codespaces measurements, UI screenshots, team
 eval/EVAL_PLAN.md         evaluation method, fixed before any results existed
 tests/                    API contract tests (pytest)
 ```

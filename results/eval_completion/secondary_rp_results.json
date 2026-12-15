@@ -1,0 +1,185 @@
+{
+ "status": "secondary, POST-HOC (not pre-registered)",
+ "env": {
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "cpu_count": 2,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "sentence_transformers": "5.7.0",
+  "llama_cpp": "official release b13171, ubuntu-cuda-12.8-x64",
+  "gguf_converter_commit": "3118aeab4c604f6a9bb958e0230b377101ae1357",
+  "seed": 3407
+ },
+ "judge": {
+  "judge_model": "Llama-3.1-8B-Instruct",
+  "gguf_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "gguf_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+  "runtime": "llama.cpp llama-server (official release b13171, ubuntu-cuda-12.8-x64), all layers on Tesla T4",
+  "tokenizer": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "scoring": "expected value of next-token probabilities over 1..5 / A,B"
+ },
+ "decoding": {
+  "temperature": 0,
+  "top_k": 1,
+  "repeat_penalty": 1.1,
+  "repeat_last_n": 64,
+  "max_new_tokens": 256,
+  "runtime": "llama.cpp, base/ft F16 GGUF, Q4_K_M GGUF"
+ },
+ "controls": {
+  "rebuilt_ft_f16_vs_training_run_f16_identical_first_20_words": 0.925,
+  "q4_this_build_vs_training_run_identical_first_20_words(40)": 1.0
+ },
+ "auto_metrics": {
+  "base": {
+   "embed_cos_to_real": 0.3901,
+   "rougeL_f1": 0.121,
+   "style_distance": 0.383,
+   "words": 151.062,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.052,
+   "first_person_per_100w": 1.649,
+   "spoken_markers_per_100w": 0.835,
+   "repetitive_answers(4gram_rep>0.3)": 0
+  },
+  "ft": {
+   "embed_cos_to_real": 0.3265,
+   "rougeL_f1": 0.1385,
+   "style_distance": 0.269,
+   "words": 54.761,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.0,
+   "first_person_per_100w": 3.395,
+   "spoken_markers_per_100w": 5.384,
+   "repetitive_answers(4gram_rep>0.3)": 1
+  },
+  "q4": {
+   "embed_cos_to_real": 0.3023,
+   "rougeL_f1": 0.1338,
+   "style_distance": 0.297,
+   "words": 58.205,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.022,
+   "first_person_per_100w": 3.905,
+   "spoken_markers_per_100w": 6.093,
+   "repetitive_answers(4gram_rep>0.3)": 2
+  },
+  "real_elon": {
+   "words": 109.301,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.0,
+   "first_person_per_100w": 3.801,
+   "spoken_markers_per_100w": 3.467
+  }
+ },
+ "summary": {
+  "base": {
+   "judge_quality": 4.023,
+   "judge_style": 3.1,
+   "embed_cos_to_real": 0.3901,
+   "rougeL_f1": 0.121,
+   "style_distance": 0.383,
+   "words": 151.062,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.052,
+   "first_person_per_100w": 1.649,
+   "spoken_markers_per_100w": 0.835,
+   "repetitive_answers(4gram_rep>0.3)": 0,
+   "mean_new_tokens": 178.8,
+   "hit_256_token_limit": 42
+  },
+  "ft": {
+   "judge_quality": 3.399,
+   "judge_style": 2.65,
+   "embed_cos_to_real": 0.3265,
+   "rougeL_f1": 0.1385,
+   "style_distance": 0.269,
+   "words": 54.761,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.0,
+   "first_person_per_100w": 3.395,
+   "spoken_markers_per_100w": 5.384,
+   "repetitive_answers(4gram_rep>0.3)": 1,
+   "mean_new_tokens": 67.8,
+   "hit_256_token_limit": 1
+  },
+  "q4": {
+   "judge_quality": 3.376,
+   "judge_style": 2.654,
+   "embed_cos_to_real": 0.3023,
+   "rougeL_f1": 0.1338,
+   "style_distance": 0.297,
+   "words": 58.205,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.022,
+   "first_person_per_100w": 3.905,
+   "spoken_markers_per_100w": 6.093,
+   "repetitive_answers(4gram_rep>0.3)": 2,
+   "mean_new_tokens": 72.2,
+   "hit_256_token_limit": 2
+  }
+ },
+ "decision": {
+  "ft_minus_base_style": {
+   "mean": -0.45,
+   "ci95": [
+    -0.501,
+    -0.4
+   ]
+  },
+  "ft_minus_base_quality": {
+   "mean": -0.624,
+   "ci95": [
+    -0.673,
+    -0.577
+   ]
+  },
+  "q4_minus_ft_quality": {
+   "mean": -0.023,
+   "ci95": [
+    -0.075,
+    0.031
+   ]
+  },
+  "q4_minus_ft_style": {
+   "mean": 0.003,
+   "ci95": [
+    -0.039,
+    0.049
+   ]
+  },
+  "rule_ft_improves_style": false,
+  "rule_ft_keeps_quality": false,
+  "q4_size_reduction": 0.687,
+  "rule_q4_acceptable": true
+ },
+ "pairwise": {
+  "ft_over_base_style": {
+   "mean_prob": 0.218,
+   "win_rate": 0.125,
+   "first_order_mean": 0.217,
+   "swapped_order_mean": 0.22
+  },
+  "ft_over_base_quality": {
+   "mean_prob": 0.051,
+   "win_rate": 0.017,
+   "first_order_mean": 0.07,
+   "swapped_order_mean": 0.033
+  },
+  "q4_over_ft_style": {
+   "mean_prob": 0.49,
+   "win_rate": 0.443,
+   "first_order_mean": 0.616,
+   "swapped_order_mean": 0.363
+  },
+  "q4_over_ft_quality": {
+   "mean_prob": 0.477,
+   "win_rate": 0.46,
+   "first_order_mean": 0.565,
+   "swapped_order_mean": 0.39
+  }
+ }
+}

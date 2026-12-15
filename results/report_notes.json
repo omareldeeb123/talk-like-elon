@@ -1,0 +1,35 @@
+{
+ "loss": "The training loss falls from 2.97 to 2.15 over 130 steps, while the held-out loss falls quickly at first (2.60 at step 10) and then flattens (2.50 from step 70 to 130). The gap shows that the second epoch mostly fits the training interviews; the held-out loss never rises, so there is no sign of the model getting worse on new interviews in terms of likelihood. Likelihood is not the whole story, though: Section 4 shows that greedy decoding from the fine-tuned model often falls into repetition loops.",
+ "eval_summary": "<b>Reading the result honestly.</b> Under the pre-registered greedy setting the fine-tuned model is <b>worse</b> than the base model on every judge measure, so neither rule is met. The main cause is visible in the automatic metrics: <b>112 of 176</b> greedy fine-tuned answers fall into a repetition loop (4-gram repetition above 0.3; base: 0), and 95 run to the 256-token limit (base: 36). A looping answer gets the lowest quality and style scores, which pulls the means down. The style change itself is real but overshoots: assistant phrases (\"Great question\") almost disappear (0.104 → 0.012 per 100 words), while first-person words (9.3 vs 3.8 in the real answers) and spoken markers (9.0 vs 3.5) are used far more often than Elon actually uses them, mostly because the loops repeat phrases such as \"I think\". Section 4.5 shows what happens with the decoding setting the deployed API uses.",
+ "side_by_side_ids": [
+  "tesla-asm-battery-day-2020-1189-002",
+  "axel-springer-award-2020-458-003",
+  "1-on-1-with-sandy-munro-english-371-004"
+ ],
+ "failures": [
+  [
+   "ron-baron-2022-2631-016",
+   "A greedy repetition loop: the first sentence is a plausible short answer, then the model repeats it until the 256-token limit. This is the most common failure (112 of 176 answers)."
+  ],
+  [
+   "axel-springer-award-2020-172-019",
+   "Off-topic and looping: the real answer is a one-line joke about having children; the model starts talking about AI-safety organizations it was never asked about and then repeats the same sentence pattern."
+  ]
+ ],
+ "secondary_failures": [
+  [
+   "wgs2023-english-2771-008",
+   "With the repetition penalty the answer no longer loops, but the model misreads the question (it is about 12 years of schooling) and invents personal facts (\"I've got like three kids\") — fluent, first-person and false."
+  ],
+  [
+   "tesla-asm-battery-day-2020-1189-006",
+   "A context-free audience remark (\"What's up? Right here.\") gets an invented stage narration. Questions that only make sense in the live situation are a weak spot, for both models."
+  ]
+ ],
+ "secondary_side_by_side_ids": [
+  "tesla-asm-battery-day-2020-1189-002",
+  "axel-springer-award-2020-172-012"
+ ],
+ "quant": "Quantization changes the exact greedy text (only 12.5 % of answers share their first 20 words, because a small numerical difference sends greedy decoding down a different path), but not its quality or style: both differences are within ±0.03 and their 95 % intervals contain zero, and the judge prefers each system about half of the time. Controls in the evaluation notebook: the Q4_K_M answers regenerated with a different llama.cpp build (official release b13171) are identical to the training run's for 40 of 40 questions, and a rebuilt F16 GGUF of the fine-tuned model matches the training run's F16 answers on 92.5 % of questions, so the comparison is not an artifact of one build.",
+ "speed": "On the same hardware Q4_K_M is about 2.0× faster than F16 when decoding on the T4 (73.5 vs 35.9 tokens/s) and about 3.2× faster on the 2-thread Colab CPU (3.39 vs 1.05 tokens/s), because decoding a small model is limited by memory bandwidth and Q4_K_M reads about a third of the bytes per token."
+}

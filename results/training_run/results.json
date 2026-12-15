@@ -1,0 +1,769 @@
+{
+ "status": "primary evaluation, pre-registered (eval/EVAL_PLAN.md)",
+ "training_run": {
+  "sizes_bytes_note": "printed by notebook.ipynb section 9",
+  "sizes_gib": {
+   "lora_adapter_dir": 0.122,
+   "merged_16bit_safetensors": 5.748,
+   "gguf_f16": 5.754,
+   "gguf_q4_k_m": 1.797
+  },
+  "judge_means": {
+   "base": {
+    "quality": 3.989,
+    "style": 3.075
+   },
+   "ft": {
+    "quality": 2.138,
+    "style": 1.773
+   },
+   "q4": {
+    "quality": 2.11,
+    "style": 1.789
+   },
+   "real_elon": {
+    "quality": 3.56
+   }
+  }
+ },
+ "train": {
+  "gpu": "Tesla T4",
+  "gpu_vram_gb": 14.6,
+  "cuda": "13.0",
+  "cpu": "x86_64",
+  "cpu_count": 2,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.18.0",
+  "trl": "1.19.0",
+  "peft": "0.22.0",
+  "unsloth": "2026.12.7",
+  "bitsandbytes": "0.50.2",
+  "datasets": "4.8.5",
+  "llama_cpp_commit": "3118aeab4c604f6a9bb958e0230b377101ae1357",
+  "seed": 3407,
+  "base_model": "unsloth/Qwen2.5-3B-Instruct",
+  "lora": {
+   "r": 16,
+   "lora_alpha": 16,
+   "lora_dropout": 0.0,
+   "bias": "none",
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "hyperparameters": {
+   "per_device_train_batch_size": 4,
+   "gradient_accumulation_steps": 4,
+   "num_train_epochs": 2,
+   "learning_rate": 0.0002,
+   "lr_scheduler_type": "linear",
+   "warmup_ratio": 0.05,
+   "weight_decay": 0.01,
+   "optim": "adamw_8bit",
+   "seed": 3407,
+   "max_seq_len": 1024
+  },
+  "train_examples": 1032,
+  "eval_examples": 176,
+  "steps": 130,
+  "train_minutes": 25.13,
+  "final_train_loss": 2.14776611328125,
+  "final_eval_loss": 2.495901346206665,
+  "train_metrics": {
+   "train_runtime": 1499.8605,
+   "train_samples_per_second": 1.376,
+   "train_steps_per_second": 0.087,
+   "total_flos": 7465783123427328.0,
+   "train_loss": 2.423588255735544,
+   "epoch": 2.0
+  },
+  "system_prompt": "You are an AI imitation of Elon Musk's speaking style, trained on public interview transcripts. Answer the interviewer's question in the first person, the way Elon Musk talks in interviews: direct, conversational, thinking from first principles about engineering, technology and the long-term future. Your answers are AI-generated and are not real quotes."
+ },
+ "judge": {
+  "judge_model": "Llama-3.1-8B-Instruct",
+  "gguf_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "gguf_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+  "runtime": "llama.cpp llama-server (official release b13171, ubuntu-cuda-12.8-x64), all layers on Tesla T4",
+  "tokenizer": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "scoring": "expected value of next-token probabilities over 1..5 / A,B"
+ },
+ "judge_reproducibility": {
+  "base_quality": {
+   "training_run": 3.989,
+   "this_run": 3.989
+  },
+  "base_style": {
+   "training_run": 3.075,
+   "this_run": 3.073
+  },
+  "ft_quality": {
+   "training_run": 2.138,
+   "this_run": 2.139
+  },
+  "ft_style": {
+   "training_run": 1.773,
+   "this_run": 1.771
+  },
+  "q4_quality": {
+   "training_run": 2.11,
+   "this_run": 2.11
+  },
+  "q4_style": {
+   "training_run": 1.789,
+   "this_run": 1.786
+  },
+  "real_elon_quality": {
+   "training_run": 3.56,
+   "this_run": 3.56
+  }
+ },
+ "auto_metrics": {
+  "base": {
+   "embed_cos_to_real": 0.3869,
+   "rougeL_f1": 0.1329,
+   "style_distance": 0.298,
+   "words": 129.608,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.104,
+   "first_person_per_100w": 2.359,
+   "spoken_markers_per_100w": 1.03,
+   "repetitive_answers(4gram_rep>0.3)": 0
+  },
+  "ft": {
+   "embed_cos_to_real": 0.2273,
+   "rougeL_f1": 0.1154,
+   "style_distance": 0.67,
+   "words": 123.983,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.012,
+   "first_person_per_100w": 9.304,
+   "spoken_markers_per_100w": 9.008,
+   "repetitive_answers(4gram_rep>0.3)": 112
+  },
+  "q4": {
+   "embed_cos_to_real": 0.2204,
+   "rougeL_f1": 0.1118,
+   "style_distance": 0.775,
+   "words": 116.068,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.013,
+   "first_person_per_100w": 9.983,
+   "spoken_markers_per_100w": 10.377,
+   "repetitive_answers(4gram_rep>0.3)": 106
+  },
+  "real_elon": {
+   "words": 109.301,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.0,
+   "first_person_per_100w": 3.801,
+   "spoken_markers_per_100w": 3.467
+  },
+  "ft_vs_q4_embed_cos": 0.5419,
+  "ft_vs_q4_identical_first_20_words": 0.125,
+  "f16gguf_vs_ft_identical_first_20_words(subset)": 0.875
+ },
+ "summary": {
+  "base": {
+   "judge_quality": 3.989,
+   "judge_style": 3.073,
+   "embed_cos_to_real": 0.3869,
+   "rougeL_f1": 0.1329,
+   "style_distance": 0.298,
+   "words": 129.608,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.104,
+   "first_person_per_100w": 2.359,
+   "spoken_markers_per_100w": 1.03,
+   "repetitive_answers(4gram_rep>0.3)": 0,
+   "mean_new_tokens": 158.5,
+   "hit_256_token_limit": 36
+  },
+  "ft": {
+   "judge_quality": 2.139,
+   "judge_style": 1.771,
+   "embed_cos_to_real": 0.2273,
+   "rougeL_f1": 0.1154,
+   "style_distance": 0.67,
+   "words": 123.983,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.012,
+   "first_person_per_100w": 9.304,
+   "spoken_markers_per_100w": 9.008,
+   "repetitive_answers(4gram_rep>0.3)": 112,
+   "mean_new_tokens": 154.8,
+   "hit_256_token_limit": 95
+  },
+  "q4": {
+   "judge_quality": 2.11,
+   "judge_style": 1.786,
+   "embed_cos_to_real": 0.2204,
+   "rougeL_f1": 0.1118,
+   "style_distance": 0.775,
+   "words": 116.068,
+   "markdown": 0.0,
+   "assistant_phrases_per_100w": 0.013,
+   "first_person_per_100w": 9.983,
+   "spoken_markers_per_100w": 10.377,
+   "repetitive_answers(4gram_rep>0.3)": 106,
+   "mean_new_tokens": 147.1,
+   "hit_256_token_limit": 91
+  },
+  "real_elon_judge_quality": 3.56
+ },
+ "decision": {
+  "ft_minus_base_style": {
+   "mean": -1.302,
+   "ci95": [
+    -1.404,
+    -1.199
+   ]
+  },
+  "ft_minus_base_quality": {
+   "mean": -1.85,
+   "ci95": [
+    -1.99,
+    -1.707
+   ]
+  },
+  "q4_minus_ft_quality": {
+   "mean": -0.029,
+   "ci95": [
+    -0.176,
+    0.12
+   ]
+  },
+  "q4_minus_ft_style": {
+   "mean": 0.015,
+   "ci95": [
+    -0.083,
+    0.111
+   ]
+  },
+  "rule_ft_improves_style": false,
+  "rule_ft_keeps_quality": false,
+  "q4_size_reduction": 0.687,
+  "rule_q4_acceptable": true
+ },
+ "pairwise": {
+  "ft_over_base_style": {
+   "mean_prob": 0.132,
+   "win_rate": 0.04,
+   "first_order_mean": 0.098,
+   "swapped_order_mean": 0.166
+  },
+  "ft_over_base_quality": {
+   "mean_prob": 0.026,
+   "win_rate": 0.006,
+   "first_order_mean": 0.032,
+   "swapped_order_mean": 0.019
+  },
+  "q4_over_ft_style": {
+   "mean_prob": 0.472,
+   "win_rate": 0.443,
+   "first_order_mean": 0.572,
+   "swapped_order_mean": 0.372
+  },
+  "q4_over_ft_quality": {
+   "mean_prob": 0.485,
+   "win_rate": 0.489,
+   "first_order_mean": 0.587,
+   "swapped_order_mean": 0.383
+  }
+ },
+ "eval_ids": [
+  "axel-springer-award-2020-172-000",
+  "axel-springer-award-2020-172-001",
+  "axel-springer-award-2020-172-002",
+  "axel-springer-award-2020-172-003",
+  "axel-springer-award-2020-172-004",
+  "axel-springer-award-2020-172-005",
+  "axel-springer-award-2020-172-006",
+  "axel-springer-award-2020-172-007",
+  "axel-springer-award-2020-172-008",
+  "axel-springer-award-2020-172-009",
+  "axel-springer-award-2020-172-010",
+  "axel-springer-award-2020-172-011",
+  "axel-springer-award-2020-172-012",
+  "axel-springer-award-2020-172-013",
+  "axel-springer-award-2020-172-014",
+  "axel-springer-award-2020-172-015",
+  "axel-springer-award-2020-172-016",
+  "axel-springer-award-2020-172-017",
+  "axel-springer-award-2020-172-018",
+  "axel-springer-award-2020-172-019",
+  "axel-springer-award-2020-172-020",
+  "axel-springer-award-2020-172-021",
+  "axel-springer-award-2020-172-022",
+  "axel-springer-award-2020-172-023",
+  "axel-springer-award-2020-172-024",
+  "axel-springer-award-2020-172-025",
+  "axel-springer-award-2020-172-026",
+  "axel-springer-award-2020-172-027",
+  "axel-springer-award-2020-172-028",
+  "axel-springer-award-2020-172-029",
+  "1-on-1-with-sandy-munro-english-371-000",
+  "1-on-1-with-sandy-munro-english-371-001",
+  "1-on-1-with-sandy-munro-english-371-002",
+  "1-on-1-with-sandy-munro-english-371-003",
+  "1-on-1-with-sandy-munro-english-371-004",
+  "1-on-1-with-sandy-munro-english-371-005",
+  "1-on-1-with-sandy-munro-english-371-006",
+  "1-on-1-with-sandy-munro-english-371-007",
+  "1-on-1-with-sandy-munro-english-371-008",
+  "1-on-1-with-sandy-munro-english-371-009",
+  "1-on-1-with-sandy-munro-english-371-010",
+  "1-on-1-with-sandy-munro-english-371-011",
+  "1-on-1-with-sandy-munro-english-371-012",
+  "1-on-1-with-sandy-munro-english-371-013",
+  "1-on-1-with-sandy-munro-english-371-014",
+  "1-on-1-with-sandy-munro-english-371-015",
+  "1-on-1-with-sandy-munro-english-371-016",
+  "1-on-1-with-sandy-munro-english-371-017",
+  "1-on-1-with-sandy-munro-english-371-018",
+  "1-on-1-with-sandy-munro-english-371-019",
+  "1-on-1-with-sandy-munro-english-371-020",
+  "1-on-1-with-sandy-munro-english-371-021",
+  "1-on-1-with-sandy-munro-english-371-022",
+  "1-on-1-with-sandy-munro-english-371-023",
+  "1-on-1-with-sandy-munro-english-371-024",
+  "1-on-1-with-sandy-munro-english-371-025",
+  "1-on-1-with-sandy-munro-english-371-026",
+  "1-on-1-with-sandy-munro-english-371-027",
+  "1-on-1-with-sandy-munro-english-371-028",
+  "1-on-1-with-sandy-munro-english-371-029",
+  "1-on-1-with-sandy-munro-english-371-030",
+  "1-on-1-with-sandy-munro-english-371-031",
+  "axel-springer-award-2020-458-000",
+  "axel-springer-award-2020-458-001",
+  "axel-springer-award-2020-458-002",
+  "axel-springer-award-2020-458-003",
+  "axel-springer-award-2020-458-004",
+  "axel-springer-award-2020-458-005",
+  "axel-springer-award-2020-458-006",
+  "axel-springer-award-2020-458-007",
+  "axel-springer-award-2020-458-008",
+  "axel-springer-award-2020-458-009",
+  "axel-springer-award-2020-458-010",
+  "axel-springer-award-2020-458-011",
+  "axel-springer-award-2020-458-012",
+  "axel-springer-award-2020-458-013",
+  "axel-springer-award-2020-458-014",
+  "axel-springer-award-2020-458-015",
+  "axel-springer-award-2020-458-016",
+  "axel-springer-award-2020-458-017",
+  "axel-springer-award-2020-458-018",
+  "axel-springer-award-2020-458-019",
+  "axel-springer-award-2020-458-020",
+  "axel-springer-award-2020-458-021",
+  "axel-springer-award-2020-458-022",
+  "axel-springer-award-2020-458-023",
+  "axel-springer-award-2020-458-024",
+  "axel-springer-award-2020-458-025",
+  "axel-springer-award-2020-458-026",
+  "axel-springer-award-2020-458-027",
+  "axel-springer-award-2020-458-028",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-000",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-001",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-002",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-003",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-004",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-005",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-006",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-007",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-008",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-009",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-010",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-011",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-012",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-013",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-014",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-015",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-016",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-017",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-018",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-019",
+  "everyday-astronaut-a-conversation-with-elon-musk-about-starship-english-705-020",
+  "tesla-asm-battery-day-2020-1189-000",
+  "tesla-asm-battery-day-2020-1189-001",
+  "tesla-asm-battery-day-2020-1189-002",
+  "tesla-asm-battery-day-2020-1189-003",
+  "tesla-asm-battery-day-2020-1189-004",
+  "tesla-asm-battery-day-2020-1189-005",
+  "tesla-asm-battery-day-2020-1189-006",
+  "tesla-asm-battery-day-2020-1189-007",
+  "tesla-asm-battery-day-2020-1189-008",
+  "tesla-asm-battery-day-2020-1189-009",
+  "tesla-asm-battery-day-2020-1189-010",
+  "tesla-ai-day-2021-2135-000",
+  "tesla-ai-day-2021-2135-001",
+  "tesla-ai-day-2021-2135-002",
+  "tesla-ai-day-2021-2135-003",
+  "tesla-ai-day-2021-2135-004",
+  "ron-baron-2022-2631-000",
+  "ron-baron-2022-2631-001",
+  "ron-baron-2022-2631-002",
+  "ron-baron-2022-2631-003",
+  "ron-baron-2022-2631-004",
+  "ron-baron-2022-2631-005",
+  "ron-baron-2022-2631-006",
+  "ron-baron-2022-2631-007",
+  "ron-baron-2022-2631-008",
+  "ron-baron-2022-2631-009",
+  "ron-baron-2022-2631-010",
+  "ron-baron-2022-2631-011",
+  "ron-baron-2022-2631-012",
+  "ron-baron-2022-2631-013",
+  "ron-baron-2022-2631-014",
+  "ron-baron-2022-2631-015",
+  "ron-baron-2022-2631-016",
+  "ron-baron-2022-2657-000",
+  "ron-baron-2022-2657-001",
+  "ron-baron-2022-2657-002",
+  "ron-baron-2022-2657-003",
+  "ron-baron-2022-2657-004",
+  "ron-baron-2022-2657-005",
+  "ron-baron-2022-2657-006",
+  "ron-baron-2022-2657-007",
+  "ron-baron-2022-2657-008",
+  "ron-baron-2022-2657-009",
+  "ron-baron-2022-2657-010",
+  "ron-baron-2022-2657-011",
+  "ron-baron-2022-2657-012",
+  "ron-baron-2022-2657-013",
+  "ron-baron-2022-2657-014",
+  "ron-baron-2022-2657-015",
+  "ron-baron-2022-2657-016",
+  "ron-baron-2022-2657-017",
+  "wgs2023-english-2771-000",
+  "wgs2023-english-2771-001",
+  "wgs2023-english-2771-002",
+  "wgs2023-english-2771-003",
+  "wgs2023-english-2771-004",
+  "wgs2023-english-2771-005",
+  "wgs2023-english-2771-006",
+  "wgs2023-english-2771-007",
+  "wgs2023-english-2771-008",
+  "wgs2023-english-2771-009",
+  "wgs2023-english-2771-010",
+  "wgs2023-english-2771-011",
+  "wgs2023-english-2771-012"
+ ],
+ "decoding": {
+  "temperature": 0,
+  "max_new_tokens": 256,
+  "repetition_penalty": 1.0
+ },
+ "eval_env": {
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "cpu_count": 2,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "sentence_transformers": "5.7.0",
+  "llama_cpp": "official release b13171, ubuntu-cuda-12.8-x64",
+  "gguf_converter_commit": "3118aeab4c604f6a9bb958e0230b377101ae1357",
+  "seed": 3407
+ },
+ "env": {
+  "gpu": "Tesla T4",
+  "gpu_vram_gb": 14.6,
+  "cuda": "13.0",
+  "cpu": "x86_64",
+  "cpu_count": 2,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.18.0",
+  "trl": "1.19.0",
+  "peft": "0.22.0",
+  "unsloth": "2026.12.7",
+  "bitsandbytes": "0.50.2",
+  "datasets": "4.8.5",
+  "llama_cpp_commit": "3118aeab4c604f6a9bb958e0230b377101ae1357",
+  "seed": 3407,
+  "base_model": "unsloth/Qwen2.5-3B-Instruct",
+  "lora": {
+   "r": 16,
+   "lora_alpha": 16,
+   "lora_dropout": 0.0,
+   "bias": "none",
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "hyperparameters": {
+   "per_device_train_batch_size": 4,
+   "gradient_accumulation_steps": 4,
+   "num_train_epochs": 2,
+   "learning_rate": 0.0002,
+   "lr_scheduler_type": "linear",
+   "warmup_ratio": 0.05,
+   "weight_decay": 0.01,
+   "optim": "adamw_8bit",
+   "seed": 3407,
+   "max_seq_len": 1024
+  },
+  "train_examples": 1032,
+  "eval_examples": 176,
+  "steps": 130,
+  "train_minutes": 25.13,
+  "final_train_loss": 2.14776611328125,
+  "final_eval_loss": 2.495901346206665,
+  "train_metrics": {
+   "train_runtime": 1499.8605,
+   "train_samples_per_second": 1.376,
+   "train_steps_per_second": 0.087,
+   "total_flos": 7465783123427328.0,
+   "train_loss": 2.423588255735544,
+   "epoch": 2.0
+  },
+  "system_prompt": "You are an AI imitation of Elon Musk's speaking style, trained on public interview transcripts. Answer the interviewer's question in the first person, the way Elon Musk talks in interviews: direct, conversational, thinking from first principles about engineering, technology and the long-term future. Your answers are AI-generated and are not real quotes."
+ },
+ "sizes_gib": {
+  "lora_adapter_dir": 0.122,
+  "merged_16bit_safetensors": 5.748,
+  "gguf_f16": 5.754,
+  "gguf_q4_k_m": 1.797
+ },
+ "q4_sha256": "c6acdf96b7a7cfa2c53812c8beac21b13976071db0a13533d901eff5a7e202c6",
+ "q4_bytes": 1929902496,
+ "speed_gpu": {
+  "hf_ft_fp16_gpu": {
+   "runtime": "transformers fp16, batch 1",
+   "prompts": 10,
+   "new_tokens": 983,
+   "seconds": 79.8,
+   "tokens_per_s": 12.32
+  },
+  "gguf_q4_gpu": {
+   "runtime": "llama.cpp Q4_K_M, all layers on T4, batch 1",
+   "prompts": 10,
+   "new_tokens": 1691,
+   "seconds": 22.84,
+   "tokens_per_s": 74.03,
+   "decode_tps_mean": 73.45,
+   "prompt_tps_mean": 1746.51
+  },
+  "gguf_f16_gpu": {
+   "runtime": "llama.cpp F16, all layers on T4, batch 1",
+   "prompts": 10,
+   "new_tokens": 1642,
+   "seconds": 46.12,
+   "tokens_per_s": 35.6,
+   "decode_tps_mean": 35.85,
+   "prompt_tps_mean": 1797.39
+  }
+ },
+ "speed_cpu_llama_bench": {
+  "gguf_f16_cpu": {
+   "prompt_128_tps": 51.86,
+   "decode_64_tps": 1.05
+  },
+  "gguf_q4_cpu": {
+   "prompt_128_tps": 164.05,
+   "decode_64_tps": 3.39
+  },
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "threads": 2
+ },
+ "f16_subset": 40,
+ "secondary": {
+  "status": "secondary, POST-HOC (not pre-registered)",
+  "env": {
+   "gpu": "Tesla T4",
+   "cuda": "13.0",
+   "cpu_count": 2,
+   "python": "3.13.18",
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "peft": "0.22.0",
+   "sentence_transformers": "5.7.0",
+   "llama_cpp": "official release b13171, ubuntu-cuda-12.8-x64",
+   "gguf_converter_commit": "3118aeab4c604f6a9bb958e0230b377101ae1357",
+   "seed": 3407
+  },
+  "judge": {
+   "judge_model": "Llama-3.1-8B-Instruct",
+   "gguf_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+   "gguf_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+   "runtime": "llama.cpp llama-server (official release b13171, ubuntu-cuda-12.8-x64), all layers on Tesla T4",
+   "tokenizer": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+   "scoring": "expected value of next-token probabilities over 1..5 / A,B"
+  },
+  "decoding": {
+   "temperature": 0,
+   "top_k": 1,
+   "repeat_penalty": 1.1,
+   "repeat_last_n": 64,
+   "max_new_tokens": 256,
+   "runtime": "llama.cpp, base/ft F16 GGUF, Q4_K_M GGUF"
+  },
+  "controls": {
+   "rebuilt_ft_f16_vs_training_run_f16_identical_first_20_words": 0.925,
+   "q4_this_build_vs_training_run_identical_first_20_words(40)": 1.0
+  },
+  "auto_metrics": {
+   "base": {
+    "embed_cos_to_real": 0.3901,
+    "rougeL_f1": 0.121,
+    "style_distance": 0.383,
+    "words": 151.062,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.052,
+    "first_person_per_100w": 1.649,
+    "spoken_markers_per_100w": 0.835,
+    "repetitive_answers(4gram_rep>0.3)": 0
+   },
+   "ft": {
+    "embed_cos_to_real": 0.3265,
+    "rougeL_f1": 0.1385,
+    "style_distance": 0.269,
+    "words": 54.761,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.0,
+    "first_person_per_100w": 3.395,
+    "spoken_markers_per_100w": 5.384,
+    "repetitive_answers(4gram_rep>0.3)": 1
+   },
+   "q4": {
+    "embed_cos_to_real": 0.3023,
+    "rougeL_f1": 0.1338,
+    "style_distance": 0.297,
+    "words": 58.205,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.022,
+    "first_person_per_100w": 3.905,
+    "spoken_markers_per_100w": 6.093,
+    "repetitive_answers(4gram_rep>0.3)": 2
+   },
+   "real_elon": {
+    "words": 109.301,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.0,
+    "first_person_per_100w": 3.801,
+    "spoken_markers_per_100w": 3.467
+   }
+  },
+  "summary": {
+   "base": {
+    "judge_quality": 4.023,
+    "judge_style": 3.1,
+    "embed_cos_to_real": 0.3901,
+    "rougeL_f1": 0.121,
+    "style_distance": 0.383,
+    "words": 151.062,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.052,
+    "first_person_per_100w": 1.649,
+    "spoken_markers_per_100w": 0.835,
+    "repetitive_answers(4gram_rep>0.3)": 0,
+    "mean_new_tokens": 178.8,
+    "hit_256_token_limit": 42
+   },
+   "ft": {
+    "judge_quality": 3.399,
+    "judge_style": 2.65,
+    "embed_cos_to_real": 0.3265,
+    "rougeL_f1": 0.1385,
+    "style_distance": 0.269,
+    "words": 54.761,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.0,
+    "first_person_per_100w": 3.395,
+    "spoken_markers_per_100w": 5.384,
+    "repetitive_answers(4gram_rep>0.3)": 1,
+    "mean_new_tokens": 67.8,
+    "hit_256_token_limit": 1
+   },
+   "q4": {
+    "judge_quality": 3.376,
+    "judge_style": 2.654,
+    "embed_cos_to_real": 0.3023,
+    "rougeL_f1": 0.1338,
+    "style_distance": 0.297,
+    "words": 58.205,
+    "markdown": 0.0,
+    "assistant_phrases_per_100w": 0.022,
+    "first_person_per_100w": 3.905,
+    "spoken_markers_per_100w": 6.093,
+    "repetitive_answers(4gram_rep>0.3)": 2,
+    "mean_new_tokens": 72.2,
+    "hit_256_token_limit": 2
+   }
+  },
+  "decision": {
+   "ft_minus_base_style": {
+    "mean": -0.45,
+    "ci95": [
+     -0.501,
+     -0.4
+    ]
+   },
+   "ft_minus_base_quality": {
+    "mean": -0.624,
+    "ci95": [
+     -0.673,
+     -0.577
+    ]
+   },
+   "q4_minus_ft_quality": {
+    "mean": -0.023,
+    "ci95": [
+     -0.075,
+     0.031
+    ]
+   },
+   "q4_minus_ft_style": {
+    "mean": 0.003,
+    "ci95": [
+     -0.039,
+     0.049
+    ]
+   },
+   "rule_ft_improves_style": false,
+   "rule_ft_keeps_quality": false,
+   "q4_size_reduction": 0.687,
+   "rule_q4_acceptable": true
+  },
+  "pairwise": {
+   "ft_over_base_style": {
+    "mean_prob": 0.218,
+    "win_rate": 0.125,
+    "first_order_mean": 0.217,
+    "swapped_order_mean": 0.22
+   },
+   "ft_over_base_quality": {
+    "mean_prob": 0.051,
+    "win_rate": 0.017,
+    "first_order_mean": 0.07,
+    "swapped_order_mean": 0.033
+   },
+   "q4_over_ft_style": {
+    "mean_prob": 0.49,
+    "win_rate": 0.443,
+    "first_order_mean": 0.616,
+    "swapped_order_mean": 0.363
+   },
+   "q4_over_ft_quality": {
+    "mean_prob": 0.477,
+    "win_rate": 0.46,
+    "first_order_mean": 0.565,
+    "swapped_order_mean": 0.39
+   }
+  }
+ }
+}

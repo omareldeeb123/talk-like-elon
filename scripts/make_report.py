@@ -2,7 +2,8 @@
 
 Inputs (all produced by the pipeline, nothing typed by hand except narrative text):
   data/dataset_stats.json, data/elon_qa.json                 dataset (scripts/build_dataset.py)
-  results/training_run/*.json, loss_curve.png                 notebook outputs (Colab run, also on HF)
+  results/training_run/*.json, loss_curve.png                 training run + evaluation (scripts/collect_results.py)
+  results/eval_completion/*.json                              outputs of eval/eval_completion.ipynb (also on HF)
   results/codespaces/*.json                                   API measurements in GitHub Codespaces
   results/screenshots/*.png                                   UI screenshots
   results/team.json                                           team members and contributions
@@ -41,7 +42,8 @@ def load(p, default=None):
 stats = load(ROOT / "data/dataset_stats.json")
 pairs = load(ROOT / "data/elon_qa.json")
 res = load(TR / "results.json")
-per_q = load(TR / "eval_per_question.json")
+per_q = load(R / "eval_completion/eval_per_question.json")
+per_q_rp = load(R / "eval_completion/eval_per_question_rp.json")
 loss = load(TR / "loss_history.json")
 cs = load(CS / "codespaces_results.json", {})
 team = load(R / "team.json")
@@ -120,7 +122,8 @@ def f(x, d=2):
 
 W = A4[0] - 3.6 * cm
 S, D, PAIR, AUTO = res["summary"], res["decision"], res["pairwise"], res["auto_metrics"]
-TRN, ENV, SIZES, SPEED, CPU = res["train"], res["env"], res["sizes_bytes"], res["speed_gpu"], res["speed_cpu_llama_bench"]
+TRN, ENV, SIZES, SPEED, CPU = res["train"], res["env"], res["sizes_gib"], res["speed_gpu"], res["speed_cpu_llama_bench"]
+SEC = res["secondary"]
 GiB = 1024 ** 3
 
 # ------------------------------------------------------------------ title page
@@ -132,20 +135,22 @@ P("AI Platforms — Course Project, Fall 2026<br/>Faculty of Computers and Data 
   "Professor: Dr. Yasser Foad · TA: Ahmed Yousri", SUB)
 story.append(Spacer(1, 0.6 * cm))
 team_id = team.get("team_id") if team else None
-P(f"<b>Team ID:</b> {escape(team_id) if team_id else '<font color=\"#b00020\">PENDING — not yet provided</font>'}", SUB)
+_tid = escape(team_id) if team_id else "<font color='#b00020'>PENDING — not yet provided</font>"
+P(f"<b>Team ID:</b> {_tid}", SUB)
 story.append(Spacer(1, 1.0 * cm))
 table([["Deliverable", "Link / value"],
        ["GitHub repository (public)", link(GH_URL)],
        ["Hugging Face model (public)", link(HF_URL)],
        ["Base model", "<font face='Courier'>unsloth/Qwen2.5-3B-Instruct</font>"],
        ["Published file", "<font face='Courier'>qwen2.5-3b-talk-like-elon.Q4_K_M.gguf</font> "
-                          f"({SIZES['gguf_q4_k_m'] / GiB:.2f} GiB, sha256 {res['q4_sha256'][:16]}…)"],
+                          f"({res['q4_bytes']:,} bytes = {SIZES['gguf_q4_k_m']:.2f} GiB, sha256 {res['q4_sha256'][:16]}…)"],
        ["Service", "FastAPI on CPU in GitHub Codespaces: <font face='Courier'>uvicorn app.main:app --host 0.0.0.0 --port 8000</font>"]],
       [4.2 * cm, W - 4.2 * cm])
 story.append(Spacer(1, 0.6 * cm))
 P("All numbers in this report are measured outputs of the project: the dataset statistics come from "
   "<font face='Courier'>data/dataset_stats.json</font>, training and evaluation numbers from the executed "
-  "<font face='Courier'>notebook.ipynb</font> (also published in <font face='Courier'>training_run/</font> on Hugging Face), "
+  "<font face='Courier'>notebook.ipynb</font> and <font face='Courier'>eval/eval_completion.ipynb</font> (both also published in "
+  "<font face='Courier'>training_run/</font> on Hugging Face), "
   "and deployment numbers from requests to the running service in GitHub Codespaces. "
   "Every model answer shown is an <b>AI-generated imitation, not a real quote</b>.", SMALL)
 story.append(PageBreak())
@@ -306,7 +311,7 @@ P("The method was written down in <font face='Courier'>eval/EVAL_PLAN.md</font> 
   "same chat template and greedy decoding (temperature 0, max 256 new tokens, no repetition penalty). We measure two "
   "things separately:")
 P("• <b>Answer quality</b> (independent of voice): an LLM judge from a different model family "
-  "(Llama-3.1-8B-Instruct, 4-bit) scores relevance, coherence, specificity and absence of repetition from 1 to 5; we also "
+  "(Llama-3.1-8B-Instruct, Q4_K_M GGUF on llama.cpp) scores relevance, coherence, specificity and absence of repetition from 1 to 5; we also "
   "report the embedding cosine similarity (all-MiniLM-L6-v2) and ROUGE-L between the generated answer and Elon's real "
   "answer to the same question.<br/>"
   "• <b>Resemblance to the interview style</b>: the judge sees Elon's real answer as a style reference and scores from 1 to "
@@ -319,6 +324,15 @@ P("Judge scores are the expected value of the judge's next-token probabilities o
   "scale, an 8B open judge can be run inside the notebook on the free GPU, and combining it with reference similarity and "
   "simple countable style features lets each signal cross-check the others. Calibration: the real held-out Elon answers "
   f"receive a mean judge quality score of <b>{S['real_elon_judge_quality']:.2f}</b>.")
+REP = res["judge_reproducibility"]
+P("<b>How the evaluation was run.</b> The training notebook (<font face='Courier'>notebook.ipynb</font>) generated every "
+  "answer and scored all systems. The judge first ran with transformers + bitsandbytes, which needed about 3.5 h on the T4, so "
+  "the same judge model, prompts and scoring were moved to llama.cpp (Q4_K_M GGUF); the notebook keeps both outputs. "
+  "Colab's free GPU quota then ran out during the pairwise comparisons. Because all answers had been uploaded to Hugging Face, "
+  "<font face='Courier'>eval/eval_completion.ipynb</font> finished the evaluation on a new free T4 without regenerating "
+  "anything: it re-scored the saved answers (largest difference from the training run's means: "
+  f"<b>{max(abs(v['training_run'] - v['this_run']) for v in REP.values()):.3f}</b>), then ran the pairwise comparisons, "
+  "bootstrap intervals and decision rules reported below.")
 P("4.2 Results: base model vs fine-tuned model (before quantization)", H2)
 
 
@@ -374,18 +388,77 @@ for qid, comment in notes.get("failures", []):
         Paragraph(f"<b>Fine-tuned answer</b> (judge quality {q['ft_judge_quality']:.2f}): {esc(q['ft_answer'], 600)}", SMALL),
         Paragraph(f"<i>What goes wrong:</i> {comment}", SMALL), Spacer(1, 6)]))
 
+P("4.5 Secondary, post-hoc: the decoding setting of the deployed API", H2)
+SS, SD, SP = SEC["summary"], SEC["decision"], SEC["pairwise"]
+P("<b>Not pre-registered.</b> Because most greedy fine-tuned answers loop, we added one comparison after seeing the "
+  "primary results: all three systems answer the same 176 questions with the setting the API uses "
+  "(<font face='Courier'>repeat_penalty 1.1</font> over the last 64 tokens, temperature 0, 256 new tokens; llama.cpp for all "
+  "three, the fine-tuned model as an unquantized F16 GGUF). Scoring is unchanged. These numbers describe the deployed "
+  "service better, but they do not replace the pre-registered result above.")
+rows = [["System (repeat_penalty 1.1)", "Judge quality", "Judge style", "Cosine to real", "Style distance ↓", "Words",
+         "Repetitive answers", "Hit 256-token limit"]]
+for k, name in [("base", "Base (F16)"), ("ft", "Fine-tuned (F16)"), ("q4", "Fine-tuned Q4_K_M")]:
+    rows.append([name, f(SS[k]["judge_quality"], 3), f(SS[k]["judge_style"], 3), f(SS[k]["embed_cos_to_real"], 3),
+                 f(SS[k]["style_distance"], 3), f(SS[k]["words"], 1), str(SS[k]["repetitive_answers(4gram_rep>0.3)"]),
+                 str(SS[k]["hit_256_token_limit"])])
+table(rows, [3.4 * cm] + [(W - 3.4 * cm) / 7] * 7)
+table([["Comparison (same rules as above)", "Measured", "Rule met?"],
+       ["Judge style: fine-tuned − base (95 % CI)",
+        f"{SD['ft_minus_base_style']['mean']:+.3f} [{SD['ft_minus_base_style']['ci95'][0]:+.3f}, {SD['ft_minus_base_style']['ci95'][1]:+.3f}]", ""],
+       ["Pairwise style: P(fine-tuned preferred)", f"{SP['ft_over_base_style']['mean_prob']:.3f} (wins {SP['ft_over_base_style']['win_rate'] * 100:.0f} %)", ""],
+       ["Stylometric distance fine-tuned < base", f"{SS['ft']['style_distance']:.3f} vs {SS['base']['style_distance']:.3f}", ""],
+       ["<b>Fine-tuning improves style</b>", "", "<b>yes</b>" if SD["rule_ft_improves_style"] else "<b>no</b>"],
+       ["Judge quality: fine-tuned − base (95 % CI)",
+        f"{SD['ft_minus_base_quality']['mean']:+.3f} [{SD['ft_minus_base_quality']['ci95'][0]:+.3f}, {SD['ft_minus_base_quality']['ci95'][1]:+.3f}]",
+        "<b>yes</b>" if SD["rule_ft_keeps_quality"] else "<b>no</b>"],
+       ["Q4_K_M − fine-tuned F16: quality / style",
+        f"{SD['q4_minus_ft_quality']['mean']:+.3f} [{SD['q4_minus_ft_quality']['ci95'][0]:+.3f}, {SD['q4_minus_ft_quality']['ci95'][1]:+.3f}] / "
+        f"{SD['q4_minus_ft_style']['mean']:+.3f} [{SD['q4_minus_ft_style']['ci95'][0]:+.3f}, {SD['q4_minus_ft_style']['ci95'][1]:+.3f}]",
+        "<b>yes</b>" if SD["rule_q4_acceptable"] else "<b>no</b>"]],
+      [7.6 * cm, W - 9.4 * cm, 1.8 * cm])
+P(f"The repetition penalty removes almost all loops (fine-tuned: {SS['ft']['repetitive_answers(4gram_rep>0.3)']} of 176) and "
+  f"the fine-tuned judge scores rise by about 1.3 points (quality {S['ft']['judge_quality']:.2f} → {SS['ft']['judge_quality']:.2f}, "
+  f"style {S['ft']['judge_style']:.2f} → {SS['ft']['judge_style']:.2f}). The fine-tuned model is now the closer one by the "
+  f"transparent style features (distance {SS['ft']['style_distance']:.3f} vs {SS['base']['style_distance']:.3f}: no assistant "
+  "phrases, spoken markers and first-person rate near the real answers), and it answers in about half as many words as Elon "
+  f"({SS['ft']['words']:.0f} vs {AUTO['real_elon']['words']:.0f}) — the base model writes long, polished answers that start "
+  "with 'Hey there!' or 'Absolutely!'. The judge, however, still prefers the base model on both quality and style, so the "
+  "pre-registered style rule is still not met. Our reading: the fine-tune learned the surface of spoken interview answers "
+  "(short, hedged, conversational) more than Elon's content and confidence, and the 8B judge rewards complete, well-organised "
+  "answers. Quantization remains harmless under this setting as well.")
+for qid in notes.get("secondary_side_by_side_ids", []):
+    q = next(x for x in per_q_rp if x["id"] == qid)
+    story.append(KeepTogether([
+        Paragraph(f"<b>Q</b> ({esc(qid)}): {esc(q['question'], 330)}", SMALL),
+        Table([[Paragraph(h, CELLB) for h in ["Real Elon answer", "Base model (rp 1.1)", "Fine-tuned Q4_K_M (rp 1.1, as deployed)"]],
+               [Paragraph(esc(q["real_answer"], 480), CELL), Paragraph(esc(q["base_answer"], 480), CELL),
+                Paragraph(esc(q["q4_answer"], 480), CELL)],
+               [Paragraph("", CELL), Paragraph(f"quality {q['base_judge_quality']:.2f} · style {q['base_judge_style']:.2f}", CELL),
+                Paragraph(f"quality {q['q4_judge_quality']:.2f} · style {q['q4_judge_style']:.2f}", CELL)]],
+              colWidths=[W / 3] * 3, style=TableStyle([("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#b8c2cc")),
+                                                       ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                                       ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e3eaf2"))])),
+        Spacer(1, 7)]))
+P("<b>Failure cases that remain with the repetition penalty:</b>", BASE)
+for qid, comment in notes.get("secondary_failures", []):
+    q = next(x for x in per_q_rp if x["id"] == qid)
+    story.append(KeepTogether([
+        Paragraph(f"<b>Q</b> ({esc(qid)}): {esc(q['question'], 260)}", SMALL),
+        Paragraph(f"<b>Fine-tuned answer</b> (judge quality {q['ft_judge_quality']:.2f}): {esc(q['ft_answer'], 600)}", SMALL),
+        Paragraph(f"<i>What goes wrong:</i> {comment}", SMALL), Spacer(1, 6)]))
+
 # ------------------------------------------------------------------ 5. quantization
 story.append(PageBreak())
 P("5. Quantization: before and after Q4_K_M", H1)
 P(f"Export path: LoRA merged into the 16-bit base weights (Unsloth <font face='Courier'>save_pretrained_merged</font>) → "
   f"GGUF F16 with llama.cpp <font face='Courier'>convert_hf_to_gguf.py</font> → <font face='Courier'>llama-quantize … Q4_K_M</font> "
   f"(llama.cpp commit <font face='Courier'>{ENV['llama_cpp_commit'][:10]}</font>).")
-P("5.1 Size (bytes on disk of the exact artifacts)", H2)
+P("5.1 Size on disk of the exact artifacts (GiB = 1024³ bytes)", H2)
 table([["Artifact", "Precision", "Size", "vs merged 16-bit"],
-       ["LoRA adapter directory (adapter + tokenizer files)", "fp16 / fp32 adapter", f"{SIZES['lora_adapter_dir'] / 1024**2:.0f} MiB", "—"],
-       ["Merged model, safetensors shards", "16-bit (fp16)", f"{SIZES['merged_16bit_safetensors'] / GiB:.2f} GiB", "100 %"],
-       ["GGUF F16", "16-bit", f"{SIZES['gguf_f16'] / GiB:.2f} GiB", f"{100 * SIZES['gguf_f16'] / SIZES['merged_16bit_safetensors']:.0f} %"],
-       ["<b>GGUF Q4_K_M (published)</b>", "4-bit k-quants (mixed 4/6-bit)", f"<b>{SIZES['gguf_q4_k_m'] / GiB:.2f} GiB</b>",
+       ["LoRA adapter directory (adapter + tokenizer files)", "fp16 / fp32 adapter", f"{SIZES['lora_adapter_dir'] * 1024:.0f} MiB", "—"],
+       ["Merged model, safetensors shards", "16-bit (fp16)", f"{SIZES['merged_16bit_safetensors']:.2f} GiB", "100 %"],
+       ["GGUF F16", "16-bit", f"{SIZES['gguf_f16']:.2f} GiB", f"{100 * SIZES['gguf_f16'] / SIZES['merged_16bit_safetensors']:.0f} %"],
+       ["<b>GGUF Q4_K_M (published)</b>", "4-bit k-quants (mixed 4/6-bit)", f"<b>{SIZES['gguf_q4_k_m']:.2f} GiB</b>",
         f"<b>{100 * SIZES['gguf_q4_k_m'] / SIZES['merged_16bit_safetensors']:.0f} %</b> (−{100 * D['q4_size_reduction']:.0f} %)"]],
       [6.4 * cm, 3.6 * cm, 2.6 * cm, W - 12.6 * cm])
 P("5.2 Answer quality before vs after", H2)
@@ -402,6 +475,10 @@ table([["Measure", "Fine-tuned 16-bit", "Fine-tuned Q4_K_M", "Difference (95 % C
        ["Same first 20 words (greedy)", "", "", f"{100 * AUTO['ft_vs_q4_identical_first_20_words']:.0f} % of questions"],
        ["Control: F16 GGUF vs 16-bit HF, same first 20 words", "", "",
         f"{100 * AUTO['f16gguf_vs_ft_identical_first_20_words(subset)']:.0f} % (first {res['f16_subset']} questions)"],
+       ["Control: Q4_K_M answers regenerated with llama.cpp b13171, same first 20 words", "", "",
+        f"{100 * SEC['controls']['q4_this_build_vs_training_run_identical_first_20_words(40)']:.0f} % (40 questions)"],
+       ["Control: F16 GGUF rebuilt from the LoRA adapter, same first 20 words", "", "",
+        f"{100 * SEC['controls']['rebuilt_ft_f16_vs_training_run_f16_identical_first_20_words']:.1f} % (40 questions)"],
        ["<b>Pre-registered rule: Q4_K_M acceptable</b>", "", "", "<b>yes</b>" if D["rule_q4_acceptable"] else "<b>no</b>"]],
       [5.6 * cm, 2.6 * cm, 2.6 * cm, W - 10.8 * cm])
 if notes.get("quant"):
