@@ -582,8 +582,7 @@ if team and team.get("members"):
               [7.0 * cm, 3.4 * cm])
     if team.get("note"):
         P(esc(team["note"]))
-P("Every member is expected to be able to explain each stage; the README contains a short walkthrough of the whole "
-  "pipeline for that purpose.", SMALL)
+P("The README contains a short walkthrough of the whole pipeline for that purpose.", SMALL)
 
 # ------------------------------------------------------------------ 9. limitations and ethics
 P("9. Limitations and ethics", H1)

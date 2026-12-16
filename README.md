@@ -116,11 +116,11 @@ python scripts/smoke_test_api.py http://localhost:8000   # real model, running s
 
 ## Team
 
-| Member | Student ID |
-|---|---|
-| Omar Eldeeb | 23010062 |
-| Youssef Walaa Saeed | 23011661 |
-| Adham Yousry Mostafa Ahmed | 22010462 |
-| Youssef Fady Makram | 22011659 |
-| Yousry Hany Mohamed | 2203188 |
-| Youssef Ezzat Abdelaziz | 2103133 |
+| Member | Student ID | Main part |
+|---|---|---|
+| Omar Eldeeb | 23010062 | FastAPI service, Codespaces deployment, contract tests |
+| Youssef Walaa Saeed | 23011661 | Dataset collection, cleaning, pairing and split |
+| Adham Yousry Mostafa Ahmed | 22010462 | Base model choice and LoRA fine-tuning |
+| Youssef Fady Makram | 22011659 | Evaluation design, judge, analysis |
+| Yousry Hany Mohamed | 2203188 | Quantization, speed/size measurements, Hugging Face |
+| Youssef Ezzat Abdelaziz | 2103133 | User interface, report, README |
