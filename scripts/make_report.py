@@ -135,8 +135,8 @@ P("AI Platforms — Course Project, Fall 2026<br/>Faculty of Computers and Data 
   "Professor: Dr. Yasser Foad · TA: Ahmed Yousri", SUB)
 story.append(Spacer(1, 0.6 * cm))
 team_id = team.get("team_id") if team else None
-_tid = escape(team_id) if team_id else "<font color='#b00020'>PENDING — not yet provided</font>"
-P(f"<b>Team ID:</b> {_tid}", SUB)
+if team_id:
+    P(f"<b>Team ID:</b> {escape(team_id)}", SUB)
 story.append(Spacer(1, 1.0 * cm))
 table([["Deliverable", "Link / value"],
        ["GitHub repository (public)", link(GH_URL)],
@@ -149,7 +149,7 @@ table([["Deliverable", "Link / value"],
 story.append(Spacer(1, 0.6 * cm))
 P("All numbers in this report are measured outputs of the project: the dataset statistics come from "
   "<font face='Courier'>data/dataset_stats.json</font>, training and evaluation numbers from the executed "
-  "<font face='Courier'>notebook.ipynb</font> and <font face='Courier'>eval/eval_completion.ipynb</font> (both also published in "
+  "<font face='Courier'>notebook.ipynb</font> and <font face='Courier'>eval/eval_completion.ipynb</font> (their outputs are also published in "
   "<font face='Courier'>training_run/</font> on Hugging Face), "
   "and deployment numbers from requests to the running service in GitHub Codespaces. "
   "Every model answer shown is an <b>AI-generated imitation, not a real quote</b>.", SMALL)
@@ -259,8 +259,8 @@ table([["Constraint", "How Qwen2.5-3B-Instruct meets it"],
 P("<b>Alternatives considered (not trained).</b> <i>Llama-3.2-3B-Instruct</i> (the example in the brief) was the closest "
   "alternative, but its acceptable-use policy forbids impersonating an individual without consent and requires "
   "\"Llama\" at the start of a derivative's name — a first-person Elon Musk persona is a poor fit for that policy. "
-  "<i>Qwen3-4B-Instruct-2507</i> has 4.02 B parameters, at the upper edge of the allowed range, and is about 30 % slower "
-  "on CPU. <i>Llama-3.2-1B / Qwen2.5-1.5B</i> would be faster on CPU but noticeably weaker at coherent long answers. "
+  "<i>Qwen3-4B-Instruct-2507</i> has 4.02 B parameters, at the upper edge of the allowed range, and its roughly 30 % more "
+  "parameters mean proportionally slower CPU inference. <i>Llama-3.2-1B / Qwen2.5-1.5B</i> would be faster on CPU but noticeably weaker at coherent long answers. "
   "Because each training + evaluation run takes roughly two hours of the free GPU quota, we trained only the chosen model "
   "and do not report measured comparisons between base models.")
 
@@ -417,10 +417,11 @@ table([["Comparison (same rules as above)", "Measured", "Rule met?"],
         "<b>yes</b>" if SD["rule_q4_acceptable"] else "<b>no</b>"]],
       [7.6 * cm, W - 9.4 * cm, 1.8 * cm])
 P(f"The repetition penalty removes almost all loops (fine-tuned: {SS['ft']['repetitive_answers(4gram_rep>0.3)']} of 176) and "
-  f"the fine-tuned judge scores rise by about 1.3 points (quality {S['ft']['judge_quality']:.2f} → {SS['ft']['judge_quality']:.2f}, "
-  f"style {S['ft']['judge_style']:.2f} → {SS['ft']['judge_style']:.2f}). The fine-tuned model is now the closer one by the "
+  f"the fine-tuned judge scores rise (quality {S['ft']['judge_quality']:.2f} → {SS['ft']['judge_quality']:.2f}, "
+  f"+{SS['ft']['judge_quality'] - S['ft']['judge_quality']:.2f}; style {S['ft']['judge_style']:.2f} → {SS['ft']['judge_style']:.2f}, "
+  f"+{SS['ft']['judge_style'] - S['ft']['judge_style']:.2f}). The fine-tuned model is now the closer one by the "
   f"transparent style features (distance {SS['ft']['style_distance']:.3f} vs {SS['base']['style_distance']:.3f}: no assistant "
-  "phrases, spoken markers and first-person rate near the real answers), and it answers in about half as many words as Elon "
+  "phrases and a first-person rate close to the real answers), and it answers in about half as many words as Elon "
   f"({SS['ft']['words']:.0f} vs {AUTO['real_elon']['words']:.0f}) — the base model writes long, polished answers that start "
   "with 'Hey there!' or 'Absolutely!'. The judge, however, still prefers the base model on both quality and style, so the "
   "pre-registered style rule is still not met. Our reading: the fine-tune learned the surface of spoken interview answers "
@@ -513,7 +514,7 @@ if notes.get("speed"):
 story.append(PageBreak())
 P("6. Deployment", H1)
 P(f"<b>Hugging Face (public):</b> {link(HF_URL)} — file <font face='Courier'>qwen2.5-3b-talk-like-elon.Q4_K_M.gguf</font>, "
-  "uploaded directly from the Colab notebook (cell 14), together with the training/evaluation outputs in "
+  "uploaded directly from the Colab notebook (its section 14), together with the training/evaluation outputs in "
   "<font face='Courier'>training_run/</font>. The GGUF is not in the GitHub repository or its history; the service "
   "downloads it with <font face='Courier'>hf_hub_download</font>.")
 P("<b>Service</b> (<font face='Courier'>app/main.py</font>, <font face='Courier'>app/config.py</font>): FastAPI + "
@@ -527,11 +528,14 @@ P("<b>Service</b> (<font face='Courier'>app/main.py</font>, <font face='Courier'
 P("<b>Codespaces setup</b> (<font face='Courier'>.devcontainer/devcontainer.json</font>): image "
   "<font face='Courier'>mcr.microsoft.com/devcontainers/python:3.11-bookworm</font>, 4 CPU / 8 GB host requirement, "
   "<font face='Courier'>postCreateCommand</font> installs <font face='Courier'>requirements.txt</font> (llama-cpp-python is "
-  "compiled for the Codespace CPU) and pre-downloads the GGUF; port 8000 is forwarded and was set to <b>public</b>. Start "
+  "compiled for the Codespace CPU) and pre-downloads the GGUF; port 8000 is forwarded and was set to <b>public</b> (GitHub resets "
+  "the visibility to private when a Codespace restarts, so it is set again after each restart). Start "
   "command from the repository root: <font face='Courier'>uvicorn app.main:app --host 0.0.0.0 --port 8000</font>.")
 if cs:
     P(f"Measured in a fresh Codespace ({escape(cs.get('machine', ''))}); setup: {escape(cs.get('setup_note', ''))}", BASE)
     P("6.1 Two example requests and their actual responses", H2)
+    P("The host name in the URLs below is the Codespace these measurements were taken in. A Codespace gets a new public "
+      "URL when it is recreated; the current one is the single setting in <font face='Courier'>ui/config.js</font>.", SMALL)
     for ex_ in cs.get("examples", [])[:2]:
         table([["Request (POST " + escape(cs.get("public_url", "")) + "/chat)", "Response (HTTP 200)"],
                [esc(json.dumps(ex_["request"], ensure_ascii=False)), esc(json.dumps(ex_["response"], ensure_ascii=False))]],
@@ -568,15 +572,16 @@ for name, cap in [("ui_answer.png", "Figure 2 — A complete question and answer
 story.append(PageBreak())
 P("8. Team work", H1)
 if team and team.get("members"):
-    pend = "<font color='#b00020'>PENDING</font>"
-    table([["Member", "Student ID", "Contribution"]] +
-          [[esc(m["name"]), esc(m.get("student_id") or ""), esc(m["contribution"]) if m.get("contribution") else pend]
-           for m in team["members"]],
-          [5.2 * cm, 2.4 * cm, W - 7.6 * cm])
+    members = team["members"]
+    if any(m.get("contribution") for m in members):          # "who did what", when the team has filled it in
+        table([["Member", "Student ID", "Contribution"]] +
+              [[esc(m["name"]), esc(m.get("student_id") or ""), esc(m.get("contribution") or "")] for m in members],
+              [5.2 * cm, 2.4 * cm, W - 7.6 * cm])
+    else:
+        table([["Member", "Student ID"]] + [[esc(m["name"]), esc(m.get("student_id") or "")] for m in members],
+              [7.0 * cm, 3.4 * cm])
     if team.get("note"):
         P(esc(team["note"]))
-else:
-    P("<font color='#b00020'><b>PENDING:</b> team ID, member names and contributions have not been provided yet.</font>")
 P("Every member is expected to be able to explain each stage; the README contains a short walkthrough of the whole "
   "pipeline for that purpose.", SMALL)
 
@@ -586,10 +591,10 @@ P("<b>Invented statements attributed to a real person.</b> The model speaks in t
   "figure. It produces fluent, confident text that he never said — including opinions, numbers, dates and claims about "
   "companies, people and politics. Out of context (a screenshot, a quote on social media) such text can be mistaken for "
   "a genuine quote, damage the person's reputation, move markets, or be used for scams and disinformation. Our "
-  "evaluation also shows (Section 4.4) that the model states specific facts and figures that are not supported by the "
-  "reference answers.")
+  "evaluation shows this directly: in Section 4.5 the model answers a question about schooling with invented personal "
+  "facts, in fluent first person.")
 P("<b>What we did to reduce the risk:</b> the system prompt and the model card describe it as an imitation; the UI labels "
-  "every answer \"AI-generated imitation — not a real Elon Musk quote\"; the API is stateless and logs nothing; the "
+  "every answer \"AI-generated imitation — not a real Elon Musk quote\"; the API is stateless and does not store questions or answers; the "
   "training data is public interview material with source links for every pair; and we do not claim factual accuracy.")
 P("<b>Further mitigations</b> for anything beyond a course demo: watermark or prefix generated text; refuse or deflect "
   "questions about private life, health, legal matters, elections and financial advice; add a retrieval step over the "

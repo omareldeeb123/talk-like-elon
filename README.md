@@ -13,7 +13,7 @@ AI Platforms course project, Faculty of Computers and Data Science, Alexandria U
 | Quantization | GGUF `Q4_K_M` (`qwen2.5-3b-talk-like-elon.Q4_K_M.gguf`) |
 | Report | [`report.pdf`](report.pdf) |
 | Training notebook | [`notebook.ipynb`](notebook.ipynb) (executed on a free Colab T4, with outputs) |
-| Evaluation completion | [`eval/eval_completion.ipynb`](eval/eval_completion.ipynb) |
+| Evaluation completion | [`eval/eval_completion.ipynb`](eval/eval_completion.ipynb) (run on a free Colab T4; its outputs are the JSON files in [`results/eval_completion/`](results/eval_completion)) |
 
 ## Run the API
 
@@ -27,6 +27,10 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 Make port 8000 public: in the **Ports** tab, right-click port 8000 → *Port Visibility* → *Public*
 (or `gh codespace ports visibility 8000:public -c $CODESPACE_NAME`).
 The public URL looks like `https://<codespace-name>-8000.app.github.dev`. Interactive docs: `/docs`.
+
+After a Codespace is stopped and started again, GitHub sets the port back to private: run the `uvicorn`
+command again and make port 8000 public again. The first start after a restart can take a few minutes
+while the model is read back from disk; `/health` answers as soon as it is loaded.
 
 Locally (Python 3.11+): `pip install -r requirements.txt`, then the same `uvicorn` command.
 
