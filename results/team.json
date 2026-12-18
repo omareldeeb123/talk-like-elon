@@ -4,7 +4,7 @@
   {
    "name": "Omar Eldeeb",
    "student_id": "23010062",
-   "contribution": "Coordination and deployment: FastAPI service (app/main.py, app/config.py), request validation and contract tests, GitHub Codespaces setup (.devcontainer), public port and latency measurements."
+   "contribution": "Coordination, user interface and demonstration: project plan and integration of the stages, the web page in ui/ (settings, latency, error messages), screenshots, the live demo, README and assembly of the report."
   },
   {
    "name": "Youssef Walaa Saeed",
@@ -29,7 +29,7 @@
   {
    "name": "Youssef Ezzat Abdelaziz",
    "student_id": "2103133",
-   "contribution": "User interface and report: the web page in ui/ (settings, latency, error messages), screenshots, the report builder and report.pdf, README and the limitations and ethics section."
+   "contribution": "Deployment: FastAPI service (app/main.py, app/config.py), request validation and contract tests, GitHub Codespaces setup (.devcontainer), public port and latency measurements; the limitations and ethics section."
   }
  ],
  "note": "The members reviewed each other's parts, and every member can explain any stage of the project."
