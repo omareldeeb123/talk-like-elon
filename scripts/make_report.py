@@ -619,6 +619,6 @@ def on_page(canvas, doc):
 
 doc = SimpleDocTemplate(str(ROOT / "report.pdf"), pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm,
                         topMargin=1.6 * cm, bottomMargin=1.7 * cm, title="Talk Like Elon — Project Report",
-                        author=(team or {}).get("team_id") or "Talk Like Elon team")
+                        author=(f"Team {team['team_id']}" if team and team.get("team_id") else "Talk Like Elon team"))
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print("wrote", ROOT / "report.pdf")

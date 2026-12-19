@@ -116,6 +116,8 @@ python scripts/smoke_test_api.py http://localhost:8000   # real model, running s
 
 ## Team
 
+Team 17.
+
 | Member | Student ID | Main part |
 |---|---|---|
 | Omar Eldeeb | 23010062 | Coordination, user interface, live demo, README and report assembly |
